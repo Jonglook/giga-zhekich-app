@@ -83,7 +83,13 @@ input.mni{border:1.5px dashed color-mix(in srgb,var(--ind) 55%,transparent)!impo
 .tabs button.on{color:var(--ind);font-weight:600}
 .grid{display:grid;gap:12px}.ofdt{display:inline-block;margin-left:8px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--ind) 18%,transparent);color:var(--ind);vertical-align:middle}.ofdt.old{background:color-mix(in srgb,var(--mut) 18%,transparent);color:var(--mut)}.card.offv{border:1px dashed var(--ind)}.grid.cards>div:not(.card){display:flex;min-width:0}.grid.cards .card.k .l{min-height:2.6em;line-height:1.3}.grid.cards>div>.card{flex:1;height:auto;margin:0;box-sizing:border-box}
 .cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.cards>div[data-rd],.cards>div[data-fr]{display:flex;min-width:0}.cards>div[data-rd]>.card,.cards>div[data-fr]>.card{flex:1;min-width:0}
+.cards>div[data-rd],.cards>div[data-fr],.cards>div.kclk{display:flex;min-width:0}.cards>div[data-rd]>.card,.cards>div[data-fr]>.card,.cards>div.kclk>.card{flex:1;min-width:0}
+.cards>div.kclk{cursor:pointer}
+.cards>div.kclk>.card{transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.kclk .card.k .l{padding-right:26px}
+.kclk .card.k:after{content:'↗';position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;line-height:1;background:rgba(255,255,255,.22);color:#fff;pointer-events:none;transition:transform .15s ease,background .15s ease}
+@media(hover:hover){.kclk:hover .card.k{transform:translateY(-2px)}.kclk:hover .card.k:after{transform:translate(1px,-1px)}}
+.kclk:active .card.k{transform:translateY(0);opacity:.92}
 .card{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:var(--sh);position:relative;overflow:hidden}
 .card.k{background:linear-gradient(135deg,var(--c,var(--ind)),color-mix(in srgb,var(--c,var(--ind)) 66%,#000));color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--c,var(--ind)) 28%,transparent)}
 .card.k .l,.card.k .s{color:rgba(255,255,255,.85)}
@@ -442,6 +448,9 @@ html.gdark .tb thead th,html.gdark .tb th.nm,html.gdark .tb td.nm{background:#26
 html.glass .card.k,html.glass .card.k.crev,html.glass .card.k.cgst,html.glass .card.k.cpay,html.glass .vc{background:var(--card)!important;color:var(--fg);box-shadow:inset 0 1px 0 var(--hl),0 10px 30px rgba(0,0,0,.08)}
 html.glass .card.k .l,html.glass .card.k .s,html.glass .vc .mut{color:var(--mut)}
 html.glass .card.k .l:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,var(--ind));margin-right:7px;vertical-align:1px}
+html.glass .kclk .card.k{border-color:color-mix(in srgb,var(--ind) 30%,var(--line))}
+html.glass .kclk .card.k:after{background:color-mix(in srgb,var(--ind) 13%,transparent);color:var(--ind)}
+@media(hover:hover){html.glass .kclk:hover .card.k{border-color:color-mix(in srgb,var(--ind) 55%,var(--line));box-shadow:inset 0 1px 0 var(--hl),0 12px 28px rgba(0,0,0,.11)}}
 html.glass .sheet{background:rgba(0,0,0,.35)}
 html.glass .sheet>div{background:var(--sheetbg);color:var(--fg);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid var(--line);border-bottom:0}
 html.glass .msg{background:var(--pill);color:var(--fg)}
@@ -718,7 +727,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-22e';
+var APP_VER = '2026-12-22f';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -1849,7 +1858,7 @@ var TSEL_MIN_DRAG = 1;
 function hotkeysBtn() { return '<button type="button" class="btn alt inline sm hkb" data-a="hotkeys" title="Быстрые команды">' + ico('kbd') + '<span>Быстрые команды</span></button>'; }
 function openHotkeys() {
   var list = [
-    [['Клик'], 'Выделить ячейку и открыть быстрые кнопки сверху'],
+    [['Клик'], 'Выделить ячейку (2+ ячеек — откроются быстрые кнопки сверху)'],
     [['2× клик'], 'Открыть окно настройки ячейки (на телефоне — 1 тап)'],
     [['Shift', 'клик'], 'Быстро переключить День ↔ Ночь'],
     [['Протяжка'], 'Выделить несколько ячеек мышью'],
@@ -1871,7 +1880,7 @@ function openHotkeys() {
 function tselKind() { var v = view(); return v === 'tabel' || v === 'sched' ? v : ''; }
 function tselAttr() { return tselKind() === 'sched' ? 'data-sc' : 'data-cell'; }
 function tselKeys() { return st.tsel ? Object.keys(st.tsel.keys) : []; }
-function tselOn() { return !!(st.tsel && (st.tsel.mode || tselKeys().length >= 1)); }
+function tselOn() { return !!(st.tsel && (st.tsel.mode || tselKeys().length >= 2)); }
 function tselClear() { st.tsel = null; tselPaint(); }
 function tselRect(a, b) {
   // строки — в том порядке, как они видны на экране (по блокам Бар/Зал/Кухня), а не по номеру в данных
@@ -2605,11 +2614,11 @@ function openCheckCfg() {
 function viewRev(d) {
   if (d.missing && monthCanMake()) return monthAuto();
   if (d.missing) return '<div class="empty">Нет листа «Информация» за этот месяц.<br>Он появится сам, или нажмите «Весь месяц из iiko» в Настройках.</div>';
-  var t = d.totals, ptd = planToDate(d);
+  var t = d.totals;
   var NOCLICK = ['fact', 'pct', 'bar']; // эти карточки — просто цифры, без окна (со скидкой / без — Настройки → «Типы оплат»)
-  var ck = function (k, l, v, s, c) { return NOCLICK.indexOf(k) >= 0 ? '<div>' + card(l, v, s, c) + '</div>' : '<div data-rd="' + k + '" style="cursor:pointer">' + card(l, v, s, c) + '</div>'; };
-  var h = '<div class="grid cards">' + ck('fact', 'Факт' + (d.revSum === 'full' ? ' без скидки' : ''), rub(t.fact), t.plan ? pc(t.fact / t.plan) + ' от плана месяца' : '', '#5B6CFF') + ck('plan', 'План', rub(t.plan), '', '#12B5A6') + ck('pct', 'Выполнение на сегодня', ptd.plan ? pc(ptd.fact / ptd.plan) : '—', ptd.plan ? 'к плану прошедших дней · ' + rub(ptd.plan) : 'ещё нет выручки', ptd.plan && ptd.fact >= ptd.plan ? '#3BB273' : '#FF8A3D') +
-    ck('check', 'Средний чек', rub(t.check), '', '#F5B83D') + ck('bar', 'Н/Ф Наличные', rub(t.bar), t.fact ? pc(t.bar / t.fact) + ' от выручки' : '', '#7A5BFF') + (d.fot !== undefined ? ck('fot', 'ФОТ', rub(d.fot), (d.fotTD && d.fotTD.rev ? pc(d.fotTD.fot / d.fotTD.rev) : t.fact ? pc(d.fot / t.fact) : '') + (t.fact ? ' от выручки' + (d.fotTD && d.fotTD.part ? ' ' + fotSub(d.fotTD) : '') : ''), '#E5484D') : '') + '</div>';
+  var ck = function (k, l, v, s, c) { return NOCLICK.indexOf(k) >= 0 ? '<div>' + card(l, v, s, c) + '</div>' : '<div class="kclk" data-rd="' + k + '">' + card(l, v, s, c) + '</div>'; };
+  var h = '<div class="grid cards">' + ck('fact', 'Факт' + (d.revSum === 'full' ? ' без скидки' : ''), rub(t.fact), '', '#5B6CFF') + ck('plan', 'План', rub(t.plan), '', '#12B5A6') + ck('pct', 'Выполнение на сегодня', t.plan ? pc(t.fact / t.plan) : '—', '', t.plan && t.fact >= t.plan ? '#3BB273' : '#FF8A3D') +
+    ck('check', 'Средний чек', rub(t.check), '', '#F5B83D') + ck('bar', 'Н/Ф Наличные', rub(t.bar), '', '#7A5BFF') + (d.fot !== undefined ? ck('fot', 'ФОТ', rub(d.fot), '', '#E5484D') : '') + '</div>';
   var pc0 = d.pcal || {};
   h += '<div class="wkcols">' + weeksOf(d.days).map(function (days) {
     var f = 0, pl = 0; days.forEach(function (x) { f += d.fact[x - 1] || 0; pl += d.plan[x - 1] || 0; });
@@ -2743,9 +2752,9 @@ function viewPayAll(d) {
   var p = d.pay || { rows: [], total: 0, hours: 0, byRole: [] }, h = '', io = d.iiko || {};
   if (p.err) h += '<div class="msg" style="margin-bottom:10px">Пересчёт не прошёл: ' + esc(p.err) + '</div>';
   var paid = p.rows.filter(function (r) { return r.total || r.hours; });
-  h += '<div class="grid cards">' + card('Начислено', rub(p.total), paid.length + ' из ' + p.rows.length + ' чел.', '#3BB273') + card('Выручка', rub(io.fact || p.fact || 0), (io.barTO || io.kitTO || io.svcTO ? 'Бар ' + rub(io.barTO || 0) + ' · Кухня ' + rub(io.kitTO || 0) + ' · Услуги ' + rub(io.svcTO || 0) : 'по складам: нет данных'), '#5B6CFF') + ((isOwner() || can('money')) ? '<div data-a="paytab_fot" style="cursor:pointer" title="Открыть ФОТ">' + card('ФОТ от выручки', fotToDate(p).rv ? pc(fotToDate(p).fot / fotToDate(p).rv) : '—', (fotToDate(p).part ? fotSub(fotToDate(p)) + ' · ' : '') + 'подробнее ›', '#FF8A3D') + '</div>' : card('ФОТ от выручки', p.fact ? pc(p.total / p.fact) : '—', '', '#FF8A3D')) + '</div>';
+  h += '<div class="grid cards">' + card('Начислено', rub(p.total), '', '#3BB273') + card('Выручка', rub(io.fact || p.fact || 0), '', '#5B6CFF') + ((isOwner() || can('money')) ? '<div class="kclk" data-a="paytab_fot" title="Открыть ФОТ">' + card('ФОТ от выручки', fotToDate(p).rv ? pc(fotToDate(p).fot / fotToDate(p).rv) : '—', '', '#FF8A3D') + '</div>' : card('ФОТ от выручки', p.fact ? pc(p.total / p.fact) : '—', '', '#FF8A3D')) + '</div>';
   var when = io.at ? new Date(io.at) : null;
-  h += '<div class="tools" style="justify-content:flex-end;margin-top:8px">' + iikoBtn(when, io.err) + '</div>';
+  h += '<div class="tools" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn alt inline" data-a="fotpdf">' + ico('download') + ' Выгрузить PDF</button>' + iikoBtn(when, io.err) + '</div>';
   if (!p.rows.length) return h + '<div class="empty">Сотрудников пока нет.<br>Добавьте их: Настройки → Сотрудники → «+ Сотрудник».</div>';
   h += '<div class="mut" style="font-size:13px;margin:12px 0 0">Нажмите на сотрудника: откроется его зарплата по дням и KPI.</div>';
   var cmp = roleCmp((st.me && st.me.ui) || {}), parts = {};
@@ -2811,7 +2820,7 @@ function viewPayDays(d) {
     });
     h += '<div class="sec" style="font-size:15px;color:var(--fg);margin-top:22px">' + (i + 1) + ' ' + dow(d.year, d.month, i + 1) + ' · ФОТ ' + rub(sum) + (rv ? ' · выручка ' + rub(rv) + ' · <b style="color:' + (sum / rv > 0.3 ? 'var(--bad)' : 'var(--ok)') + '">' + pc(sum / rv) + '</b>' : '') + '</div>' + deptCols(parts);
   }
-  return any ? h : '<div class="empty">Начислений пока нет.<br>Поставьте часы в табеле: зарплата посчитается сама.</div>';
+  return any ? '<div class="tools" style="justify-content:flex-end;margin-bottom:8px"><button type="button" class="btn alt inline" data-a="fotpdf">' + ico('download') + ' Выгрузить PDF</button></div>' + h : '<div class="empty">Начислений пока нет.<br>Поставьте часы в табеле: зарплата посчитается сама.</div>';
 }
 function peopleTabs(cur) {
   var t = [['cfg', 'Действующие сотрудники'], ['arch', 'Архив']];
@@ -2845,9 +2854,9 @@ function openFotRole(role) {
   openModal({ title: (isD ? role : rn(role)) + ' · ' + MONTHS[st.month - 1].toLowerCase(), html: '<div style="margin-bottom:6px">' + rows.join('') + '</div>', actions: [{ label: 'Закрыть', sec: true }] });
 }
 function viewFot(d) {
-  var avg = d.hours ? d.total / d.hours : 0, tabs0 = '<div class="tools" style="margin-bottom:12px">' + (st.tab === 'pay' ? '<button class="btn alt inline" data-a="paytab_wait">← Начисления</button>' : '') + '<button class="btn alt inline" data-a="fotpdf">PDF-отчёт по ФОТ</button></div>';
+  var avg = d.hours ? d.total / d.hours : 0, tabs0 = '<div class="tools" style="margin-bottom:12px">' + (st.tab === 'pay' ? '<button class="btn alt inline" data-a="paytab_wait">← Начисления</button>' : '') + '<button type="button" class="btn alt inline" data-a="fotpdf">' + ico('download') + ' Выгрузить PDF</button></div>';
   var pdfBtn = '';
-  var h = tabs0 + '<div class="grid cards">' + card('ФОТ за месяц', rub(d.total), '', '#FF8A3D') + card('% от выручки', d.fact ? pc(d.pct) : '—', d.fact ? (d.td && d.td.part ? fotSub(d.td) + ' · выручка ' + rub(d.td.rev) : 'выручка ' + rub(d.fact)) : 'нет выручки', d.pct > 0.3 ? '#E5484D' : '#3BB273') + card('Часы', num(d.hours), '', '#5B6CFF') + '</div>';
+  var h = tabs0 + '<div class="grid cards">' + card('ФОТ за месяц', rub(d.total), '', '#FF8A3D') + card('% от выручки', d.fact ? pc(d.pct) : '—', '', d.pct > 0.3 ? '#E5484D' : '#3BB273') + card('Часы', num(d.hours), '', '#5B6CFF') + '</div>';
   var _f = '<div class="chart"><div class="t">ФОТ по дням</div>' + chartBars(d.daily) + '</div>';
   var dp = d.daily.map(function (x, i) { return d.fact_daily[i] > 0 ? x / d.fact_daily[i] * 100 : 0; });
   _f += '<div class="chart"><div class="t">ФОТ в % от выручки по дням</div>' + chartBars(dp, { color: function (i) { return dp[i] > 30 ? 'var(--bad)' : 'var(--ind)'; } }) + '</div>';
@@ -2865,19 +2874,51 @@ function viewFot(d) {
   h += '<div class="sec">По сотрудникам</div>' + (d.rows.length ? deptCols(parts) : '<div class="empty">Нет данных</div>');
   return pdfBtn + h;
 }
+function savePdfBase64(b64, filename) {
+  var bin = atob(b64), len = bin.length, bytes = new Uint8Array(len);
+  for (var i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+  var blob = new Blob([bytes], { type: 'application/pdf' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = filename || 'fot.pdf';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+}
 function openFotPdf() {
   var t = st.me.today;
   var y = +t.substr(0, 4), m = +t.substr(5, 2) - 1; if (m < 1) { m = 12; y--; }
   var pm = y + '-' + ('0' + m).slice(-2), pmEnd = pm + '-' + ('0' + new Date(y, m, 0).getDate()).slice(-2);
-  openModal({ title: 'PDF-отчёт по ФОТ', note: 'За какой период? Пришлю PDF вам в личные сообщения бота.',
-    actions: [{ label: 'Сегодня', run: function () { return fotPdf(t, t); } },
-      { label: 'Текущий месяц', run: function () { return fotPdf(t.substr(0, 8) + '01', t); } },
-      { label: 'Прошедший месяц', run: function () { return fotPdf(pm + '-01', pmEnd); } },
-      { label: 'Свой период', sec: true, run: function () { openCal({ mode: 'range', noPre: true, onPick: function (r) { fotPdf(r.from, r.to); } }); return 'stay'; } }] });
+  var cy = st.year || +t.substr(0, 4), cm = st.month || +t.substr(5, 2);
+  var cmStr = cy + '-' + ('0' + cm).slice(-2), dim = new Date(cy, cm, 0).getDate();
+  var curFrom = cmStr + '-01', curTo = (cmStr === t.substr(0, 7)) ? t : (cmStr + '-' + ('0' + dim).slice(-2));
+  var curLabel = MONTHS[cm - 1] + ' ' + cy;
+  var delivery = function (v) { return v.way === 'В Telegram' ? 'tg' : 'download'; };
+  var acts = [
+    { label: curLabel, run: function (v) { return fotPdf(curFrom, curTo, delivery(v)); } },
+    { label: 'Сегодня', run: function (v) { return fotPdf(t, t, delivery(v)); } }
+  ];
+  if (pm !== cmStr) acts.push({ label: 'Прошедший месяц', run: function (v) { return fotPdf(pm + '-01', pmEnd, delivery(v)); } });
+  acts.push({ label: 'Свой период', sec: true, run: function (v) { var way = delivery(v); openCal({ mode: 'range', noPre: true, onPick: function (r) { fotPdf(r.from, r.to, way); } }); return 'stay'; } });
+  openModal({
+    title: 'PDF-отчёт по зарплате и ФОТ',
+    note: 'Внутри: сводка по дням, подразделениям, сотрудникам и детализация каждой смены (из чего сложилось начисление).',
+    fields: [{ id: 'way', label: 'Куда выгрузить', type: 'chips', options: ['Скачать файл', 'В Telegram'], value: (tg && tg.initData) ? 'В Telegram' : 'Скачать файл' }],
+    actions: acts
+  });
 }
-function fotPdf(from, to) {
+function fotPdf(from, to, delivery) {
+  var dl = delivery === 'download';
   openModal({ title: 'Готовлю PDF…', busy: true });
-  return api('pay_pdf', { from: from, to: to }).then(function (r) { info('Готово', 'PDF отправлен вам в личные сообщения бота @' + BOT_NAME + '.' + (r && r.n ? '\nСотрудников: ' + r.n + ' · начислено ' + rub(r.sum) : '')); return 'stay'; }).catch(function (e) { info('Не получилось', e.message); return 'stay'; });
+  return api('pay_pdf', { from: from, to: to, delivery: dl ? 'download' : 'tg' }).then(function (r) {
+    if (dl) {
+      if (!r || !r.pdf) throw new Error('Сервер не вернул файл PDF.');
+      savePdfBase64(r.pdf, r.name || ('ФОТ_' + from + '_' + to + '.pdf'));
+      info('Готово', 'PDF-отчёт скачан' + (r.name ? ': ' + r.name : '') + (r.n ? '\nСотрудников: ' + r.n + ' · начислено ' + rub(r.sum) : ''));
+    } else {
+      info('Готово', 'PDF отправлен вам в личные сообщения бота @' + BOT_NAME + '.' + (r && r.n ? '\nСотрудников: ' + r.n + ' · начислено ' + rub(r.sum) : ''));
+    }
+    return 'stay';
+  }).catch(function (e) { info('Не получилось', e.message); return 'stay'; });
 }
 function openEmpMonth(i) { showEmp(st.data.rows[i].name); }
 
