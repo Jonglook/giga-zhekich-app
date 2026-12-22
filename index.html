@@ -192,7 +192,7 @@ table.tb{border-collapse:separate;border-spacing:0;font-size:12px;min-width:100%
 .tb td button small{display:block;color:rgba(27,36,55,.65);font-size:10px}
 .tb td.nomark button{background:none}
 .tb td .stm{display:block;font-size:9px;font-weight:600;line-height:1;opacity:.8;letter-spacing:-.2px}
-.tb td.d,.tb td.n{padding:3px;background:none}.tb td.d>div,.tb td.n>div{border-radius:6px;height:100%;display:flex;align-items:center;justify-content:center;box-sizing:border-box}.tb td.d>div{background:var(--day);color:#1C1C1E}.tb td.n>div{background:var(--night);color:#1C1C1E}.tb td.o{padding:3px;background:none}.tb td.o button,.tb td.o>div{border-radius:6px;border:0;color:var(--bad)!important;font-weight:700;background:color-mix(in srgb,var(--bad) 16%,transparent)}.tb td.o>div{height:100%;display:flex;align-items:center;justify-content:center;box-sizing:border-box}.tb td.d button,.tb td.n button{border-radius:6px}
+.tb td.d,.tb td.n{padding:3px;background:none}.tb td.d>div,.tb td.n>div{border-radius:6px;height:100%;display:flex;align-items:center;justify-content:center;box-sizing:border-box}.tb td.d>div{background:var(--day);color:#1C1C1E}.tb td.n>div{background:var(--night);color:#1C1C1E}.tb td.o{padding:3px;background:none}.tb td.o button,.tb td.o>div{border-radius:6px;border:0;color:var(--bad)!important;font-weight:700;font-size:10px;letter-spacing:-.02em;white-space:nowrap;background:color-mix(in srgb,var(--bad) 16%,transparent)}.tb td.o>div{height:100%;display:flex;align-items:center;justify-content:center;box-sizing:border-box}.tb td.d button,.tb td.n button{border-radius:6px}
 .sheet{position:fixed;inset:0;background:rgba(20,28,48,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9}
 .sheet>div{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:12px 18px calc(20px + env(safe-area-inset-bottom))}
 .sheet>div:before{content:'';display:block;width:36px;height:5px;border-radius:3px;background:#D1D1D6;margin:0 auto 12px}
@@ -255,11 +255,19 @@ details.cb>summary::before{content:none}
 .tb td.drf{outline:none}td.drf>button,td.drf>div{outline:2px dashed var(--ind);outline-offset:-2px;border-radius:6px}
 .tb tr.hidr td{opacity:.45}
 .tb td button i.ia{display:block;font-style:normal;font-size:10px;font-weight:600;color:var(--mut);margin-top:1px}.tb td button i.ia.ok{color:#1E8E3E!important}
-.tbtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px}
-.tbtop>.tools,.tbtop>.atb,.tbtop>.msg{margin:0!important}
-.dbar{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto;padding:6px 8px 6px 14px;border-radius:14px;background:var(--card);border:1px solid color-mix(in srgb,var(--ind) 40%,var(--line));box-shadow:var(--sh)}
-.dbar>span{font-size:13.5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.dbar .btn{padding:7px 14px;font-size:13.5px;margin:0}.dbar .dnt{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);margin:0}.dbar .dnt input{width:auto;margin:0}
+.tbtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:44px;margin:0 0 8px}
+.tbleft{display:inline-flex;align-items:center;gap:6px;flex:none}
+.hkb{display:inline-flex;align-items:center;gap:6px}
+.tselhost{display:inline-flex;align-items:center;min-height:36px;flex:0 1 auto}
+.tselhost:empty{display:none}
+.dbar{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto;padding:4px 6px 4px 12px;border-radius:12px;background:var(--card);border:1px solid color-mix(in srgb,var(--ind) 40%,var(--line));box-shadow:var(--sh);min-height:36px;box-sizing:border-box}
+.dbar>span{font-size:13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dbar .btn{padding:5px 12px;font-size:13px;margin:0}.dbar .dnt{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mut);margin:0}.dbar .dnt input{width:auto;margin:0}
 @media(max-width:759px){.dbar{width:100%;justify-content:space-between}.dpend{bottom:calc(72px + env(safe-area-inset-bottom))}}
+.hklist{display:grid;gap:6px;margin:4px 0 12px}
+.hkr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 10px;border-radius:10px;background:var(--pill,#F2F2F7);font-size:13.5px}
+.hkr span{color:var(--fg);min-width:0;flex:1}
+.hkk{display:inline-flex;align-items:center;gap:4px;flex:none;white-space:nowrap}
+.hkk kbd{display:inline-block;padding:2px 7px;border-radius:6px;font:600 12px/1.3 ui-monospace,Menlo,Consolas,monospace;background:var(--card);color:var(--fg);border:1px solid var(--line);box-shadow:0 1px 0 var(--line)}
 .atb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;margin:0 0 10px;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .wtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}.wtop .ftabs{margin:0}
 /* «Общая информация» по неделям: на телефоне — список, на компьютере — недели колонками */
@@ -564,8 +572,8 @@ html.gdark,html.gbrand{color-scheme:dark}
 .sheet>div::-webkit-scrollbar-track{margin:18px 0}
 .tw::-webkit-scrollbar-track,.tw2::-webkit-scrollbar-track,.side::-webkit-scrollbar-track,.opl::-webkit-scrollbar-track,.rkfl::-webkit-scrollbar-track{margin:8px}
 @supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--fg) 22%,transparent) transparent}}
-#tselhost:empty{display:none}
-.tselbar{display:inline-flex;align-items:center;gap:8px;padding:7px 8px 7px 14px;border-radius:14px;background:var(--card);border:1px solid color-mix(in srgb,var(--ind) 40%,var(--line));box-shadow:var(--sh);font-size:13.5px;max-width:100%;flex-wrap:wrap;margin:0 0 10px}
+.tselbar{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 12px;border-radius:12px;background:var(--card);border:1px solid color-mix(in srgb,var(--ind) 40%,var(--line));box-shadow:var(--sh);font-size:13px;max-width:100%;flex-wrap:wrap;margin:0;min-height:36px;box-sizing:border-box}
+.tselbar .btn.sm{padding:5px 10px;font-size:12.5px;border-radius:8px;margin:0}
 .tselbar .tselx{border:0;background:transparent;width:32px;height:32px;border-radius:10px;color:var(--mut);display:grid;place-items:center}.tselbar .tselx:hover{background:var(--pill)}
 .mycal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
 .mcw{text-align:center;font-size:12px;color:var(--mut);padding-bottom:2px}
@@ -640,7 +648,7 @@ var MGEN = ['января','февраля','марта','апреля','мая'
 var DOW = ['вс','пн','вт','ср','чт','пт','сб'];
 var MONTHS_GEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 var DOWMON = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
-var SHL = {'День':'Д','Ночь':'Н','Выходной':'В'};
+var SHL = {'День':'Д','Ночь':'Н','Выходной':'ВЫХ'};
 var SHIFTCLS = {'День':'d','Ночь':'n','Выходной':'o'};
 function isWork(c) { return !!c && c !== 'Выходной'; } // в графике «Выходной» — отметка, не смена
 var st = { me: null, tab: 'dash', sub: '', year: 0, month: 0, venue: '', venues: [], data: null, err: '', loading: false, m: null };
@@ -710,7 +718,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-22d';
+var APP_VER = '2026-12-22e';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -804,7 +812,8 @@ var ICO = {
   doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
   card: '<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/>',
   palette: '<path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4.5 4H15a2 2 0 0 0-1.4 3.4A1.6 1.6 0 0 1 12 22z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
-  trash: '<path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/>'
+  trash: '<path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/>',
+  kbd: '<rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M9 13h6"/>'
 };
 function ico(n) { return ICO[n] ? '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + ICO[n] + '</svg>' : ''; }
 var THEME_MODES = ['light', 'dark', 'brand'], THEME_ICON = { light: 'sun', dark: 'moon', brand: 'glass' }, THEME_NAME = { light: 'Светлая', dark: 'Тёмная', brand: 'Евгенич' };
@@ -1457,10 +1466,13 @@ function viewTabel(d) {
     });
   });
   body += '</tbody>';
-  var tools = attTools(d);
+  var a = st.att && st.att.key === drKey() ? st.att : null;
+  var attExp = !!(a && a.on), canEd = isOwner() || (d.can || {}).edit;
+  var left = (canEd && !attExp ? '<button class="btn alt inline sm ibx" data-a="atton" title="Явки iiko">' + ico('clock') + '<span class="ibl">Явки iiko</span></button>' : '') + hotkeysBtn();
+  var banner = attExp ? attTools(d) : '';
   var foot = nHid ? '<div class="mut" style="margin-top:8px;font-size:13px">Скрыто из табеля: ' + nHid + ' · <button type="button" class="lnk" data-a="showhid">' + (showH ? 'спрятать' : 'показать') + '</button> <span style="opacity:.8">— в сводке дня они учитываются</span></div>' : '';
-  var drb = drBar('tabel'), top = (tools || drb) ? '<div class="tbtop">' + (tools || '<div></div>') + drb + '</div>' : '';
-  return top + '<div id="tselhost"></div><div class="tw"><table class="tb">' + head + body + '</table></div>' + foot;
+  var top = banner + '<div class="tbtop"><div class="tbleft">' + left + '</div><div id="tselhost" class="tselhost"></div>' + drBar('tabel') + '</div>';
+  return top + '<div class="tw"><table class="tb">' + head + body + '</table></div>' + foot;
 }
 
 // ───── график (план смен) ─────
@@ -1504,8 +1516,8 @@ function viewSched(d) {
     shown++;
   });
   if (!shown) return '<div class="empty">Нет сотрудников. Добавьте их: Настройки → Сотрудники → «+ Сотрудник».</div>';
-  var drb = drBar('sched'), top = drb ? '<div class="tbtop"><div></div>' + drb + '</div>' : '';
-  return top + '<div id="tselhost"></div><div class="tw"><table class="tb">' + head + body + '</tbody></table></div>';
+  var top = '<div class="tbtop"><div class="tbleft">' + hotkeysBtn() + '</div><div id="tselhost" class="tselhost"></div>' + drBar('sched') + '</div>';
+  return top + '<div class="tw"><table class="tb">' + head + body + '</tbody></table></div>';
 }
 // Нажатие на ячейку графика: пусто → День → Ночь → пусто. Сохраняется кнопкой «Сохранить».
 function openSched(ri, day, x, y) { openCtx(x || 100, y || 100, schedItems(ri, day), 'sc|' + ri + '|' + day); }
@@ -1834,10 +1846,32 @@ function tCell(r, di) {
 // Выделение клеток табеля, как в таблицах: протянуть мышкой, Shift+щелчок — прямоугольник, Ctrl/Cmd+щелчок — по одной;
 // на телефоне — пункт «Выделить несколько» в меню клетки, дальше нажатия отмечают клетки. Действия — в плашке снизу (в черновик).
 var TSEL_MIN_DRAG = 1;
+function hotkeysBtn() { return '<button type="button" class="btn alt inline sm hkb" data-a="hotkeys" title="Быстрые команды">' + ico('kbd') + '<span>Быстрые команды</span></button>'; }
+function openHotkeys() {
+  var list = [
+    [['Клик'], 'Выделить ячейку и открыть быстрые кнопки сверху'],
+    [['2× клик'], 'Открыть окно настройки ячейки (на телефоне — 1 тап)'],
+    [['Shift', 'клик'], 'Быстро переключить День ↔ Ночь'],
+    [['Протяжка'], 'Выделить несколько ячеек мышью'],
+    [['Ctrl', 'клик'], 'Точечно добавить / убрать ячейку в выделении'],
+    [['Ctrl', 'S'], 'Сохранить черновик (или нажать «Готово» в окне)'],
+    [['Ctrl', 'Z'], 'Шаг назад по несохранённым правкам (до 30 шагов)'],
+    [['Ctrl', 'C'], 'Скопировать выделенные ячейки или ячейку под курсором'],
+    [['Ctrl', 'V'], 'Вставить из буфера (в т.ч. из Google Таблиц по цвету)'],
+    [['Delete'], 'Очистить выделенные ячейки (или Backspace)'],
+    [['Enter'], 'Нажать «Готово» / «Сохранить» в открытом окне'],
+    [['Esc'], 'Закрыть список / календарь / меню ПКМ / окно / выделение'],
+    [['Alt', '← / →'], 'Предыдущий / следующий месяц']
+  ];
+  var h = '<div class="hklist">' + list.map(function (r) {
+    return '<div class="hkr"><span>' + esc(r[1]) + '</span><span class="hkk">' + r[0].map(function (k) { return '<kbd>' + esc(k) + '</kbd>'; }).join(' + ') + '</span></div>';
+  }).join('') + '</div>';
+  openModal({ title: 'Быстрые команды', sub: 'Работают в Табеле и Графике (русская и английская раскладка)', html: h, actions: [{ label: 'Закрыть', sec: true }] });
+}
 function tselKind() { var v = view(); return v === 'tabel' || v === 'sched' ? v : ''; }
 function tselAttr() { return tselKind() === 'sched' ? 'data-sc' : 'data-cell'; }
 function tselKeys() { return st.tsel ? Object.keys(st.tsel.keys) : []; }
-function tselOn() { return !!(st.tsel && (st.tsel.mode || tselKeys().length >= 2)); }
+function tselOn() { return !!(st.tsel && (st.tsel.mode || tselKeys().length >= 1)); }
 function tselClear() { st.tsel = null; tselPaint(); }
 function tselRect(a, b) {
   // строки — в том порядке, как они видны на экране (по блокам Бар/Зал/Кухня), а не по номеру в данных
@@ -1856,8 +1890,9 @@ function tselPaint() {
   if (!bar) { bar = document.createElement('div'); bar.id = 'tselbar'; bar.className = 'tselbar'; }
   var target = host || document.body;
   if (bar.parentNode !== target) target.appendChild(bar);
-  var btns = kd === 'sched' ? '<button type="button" class="btn inline sm" data-a="ssel_День">День</button><button type="button" class="btn inline sm" data-a="ssel_Ночь">Ночь</button><button type="button" class="btn inline sm alt" data-a="ssel_Выходной">Выходной</button><button type="button" class="btn inline sm alt" data-a="tsel_copy">Скопировать</button><button type="button" class="btn inline sm alt" data-a="ssel_">Стереть</button>'
-    : '<button type="button" class="btn inline sm" data-a="tsel_set">Поставить смену</button><button type="button" class="btn inline sm alt" data-a="tsel_copy">Скопировать</button><button type="button" class="btn inline sm alt" data-a="tsel_clear">Стереть</button>';
+  var btns = kd === 'sched'
+    ? '<button type="button" class="btn inline sm" data-a="ssel_День">День</button><button type="button" class="btn inline sm" data-a="ssel_Ночь">Ночь</button><button type="button" class="btn inline sm alt" data-a="ssel_Выходной">ВЫХ</button>' + (n === 1 ? '<button type="button" class="btn inline sm alt" data-a="tsel_open">Время</button>' : '') + '<button type="button" class="btn inline sm alt" data-a="tsel_copy">Скопировать</button><button type="button" class="btn inline sm alt" data-a="tsel_paste">Вставить</button><button type="button" class="btn inline sm alt" data-a="ssel_">Стереть</button>'
+    : (n === 1 ? '<button type="button" class="btn inline sm" data-a="tsel_open">Изменить</button>' : '<button type="button" class="btn inline sm" data-a="tsel_set">Поставить смену</button>') + '<button type="button" class="btn inline sm alt" data-a="tsel_flip">Д ↔ Н</button><button type="button" class="btn inline sm alt" data-a="tsel_copy">Скопировать</button><button type="button" class="btn inline sm alt" data-a="tsel_paste">Вставить</button><button type="button" class="btn inline sm alt" data-a="tsel_clear">Стереть</button>';
   bar.innerHTML = '<b>Выбрано: ' + n + '</b>' + (n ? btns : '<span class="mut">нажимайте клетки</span>') + '<button type="button" class="tselx" data-a="tsel_off" aria-label="Снять выделение">' + ico('x') + '</button>';
 }
 function tselApply(patchOf) {
@@ -1872,13 +1907,40 @@ function tselApply(patchOf) {
   tselClear(); render();
 }
 function tselSet() {
-  var n = tselKeys().length;
-  openModal({ title: 'Поставить смену', sub: 'В выбранные клетки: ' + n, fields: [{ id: 'shift', label: 'Смена', type: 'chips', options: ['День', 'Ночь'], value: 'День', half: true }, { id: 'hours', label: 'Часы', type: 'number', value: 12, half: true }],
+  var d = st.data, ks = tselKeys(), n = ks.length, pDay = 0, pNight = 0;
+  ks.forEach(function (k) {
+    var p = k.split('|'), row = d && d.rows[+p[0]], day = +p[1], pl = row && row.plan ? row.plan[day - 1] : '';
+    if (pl === 'День') pDay++; else if (pl === 'Ночь') pNight++;
+  });
+  var hasPlan = pDay + pNight;
+  var opts = hasPlan ? ['По графику', 'День', 'Ночь'] : ['День', 'Ночь'];
+  var note = hasPlan
+    ? 'По графику в выделении: ' + hasPlan + ' из ' + n + ' (день: ' + pDay + ', ночь: ' + pNight + '). В режиме «По графику» дни без смены пропускаются.'
+    : 'В выделенных клетках смен по графику нет — выберите «День» или «Ночь».';
+  openModal({
+    title: 'Поставить смену', sub: 'В выбранные клетки: ' + n, note: note,
+    fields: [{ id: 'shift', label: 'Смена', type: 'chips', options: opts, value: hasPlan ? 'По графику' : 'День', half: true }, { id: 'hours', label: 'Часы', type: 'number', value: 12, half: true }],
     actions: [{ label: 'Поставить', run: function (v) {
       var hrs = Number(String(v.hours).replace(',', '.'));
       if (!(hrs > 0 && hrs <= 24)) throw new Error('Часы: от 0,5 до 24.');
-      tselApply(function () { return { hours: hrs, shift: v.shift }; });
-    } }] });
+      if (v.shift === 'По графику') {
+        var cD = 0, cN = 0, cS = 0;
+        tselApply(function (row, day) {
+          var pl = row.plan ? row.plan[day - 1] : '';
+          if (pl === 'День') { cD++; return { hours: hrs, shift: 'День' }; }
+          if (pl === 'Ночь') { cN++; return { hours: hrs, shift: 'Ночь' }; }
+          cS++; return null;
+        });
+        var ps = [];
+        if (cD) ps.push('день: ' + cD);
+        if (cN) ps.push('ночь: ' + cN);
+        if (cS) ps.push('пропущено без графика: ' + cS);
+        notify('Поставлено по графику', ps.join(' · ') || 'Нет подходящих смен.', cD + cN ? 'ok' : '');
+      } else {
+        tselApply(function () { return { hours: hrs, shift: v.shift }; });
+      }
+    } }]
+  });
 }
 function sselApply(sh) {
   drSnap('sched');
@@ -1894,7 +1956,7 @@ function sselApply(sh) {
 }
 function shiftFlipCell(kd, ri, day) {
   var d = st.data; if (!d || !kd || !(d.can || {}).edit) return;
-  var targets = (st.tsel && st.tsel.kind === kd && st.tsel.keys[ri + '|' + day] && tselKeys().length >= 2) ? tselKeys() : [ri + '|' + day];
+  var targets = (st.tsel && st.tsel.kind === kd && st.tsel.keys[ri + '|' + day] && tselKeys().length >= 1) ? tselKeys() : [ri + '|' + day];
   var changed = 0, o = dr(kd).ops;
   drSnap(kd);
   targets.forEach(function (tk) {
@@ -1921,11 +1983,12 @@ function shiftFlipCell(kd, ri, day) {
 }
 function tselErase() { tselApply(function (row, day) { var c = tCell(row, day - 1); return c && c[0] ? { hours: 0, shift: '' } : null; }); }
 (function () {
-  var drag = null;
+  var drag = null, lastPtr = 'mouse';
   var cellOf = function (e) { var kd = tselKind(); if (!kd || !st.data || !(st.data.can || {}).edit) return null; var b = e.target.closest && e.target.closest('#app [' + tselAttr() + ']'); return b || null; };
   var pos = function (b) { var p = b.getAttribute(tselAttr()).split('|'); return [+p[0], +p[1]]; };
   var fresh = function (at) { if (!st.tsel || st.tsel.kind !== tselKind()) st.tsel = { keys: {}, a: at, kind: tselKind() }; };
   document.addEventListener('pointerdown', function (e) {
+    lastPtr = e.pointerType || 'mouse';
     var b = cellOf(e); if (!b || e.pointerType !== 'mouse' || e.button !== 0) return;
     var at = pos(b);
     if (e.shiftKey) { st.tselSkip = true; e.preventDefault(); shiftFlipCell(tselKind(), at[0], at[1]); return; }
@@ -1939,13 +2002,28 @@ function tselErase() { tselApply(function (row, day) { var c = tCell(row, day - 
   });
   document.addEventListener('pointerup', function () { if (drag && drag.moved) st.tselSkip = true; drag = null; });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.tsel && !st.m && !st.ctx && !st.cal) { tselClear(); e.stopImmediatePropagation(); } }, true);
-  document.addEventListener('click', function (e) { // щелчок по клетке при выделении — не открывать окно
+  document.addEventListener('click', function (e) { // щелчок мышью выделяет ячейку, двойной щелчок открывает окно; на телефоне — сразу открывает
     var b = cellOf(e);
     if (st.tselSkip) { st.tselSkip = false; if (b) { e.preventDefault(); e.stopImmediatePropagation(); } return; }
-    if (!b) return;
+    if (!b) {
+      if (st.tsel && !st.tsel.mode && !st.m && !st.ctx && !(e.target.closest && e.target.closest('#tselbar, .tbtop, .ctx, .sheet'))) tselClear();
+      return;
+    }
     if (st.tsel && st.tsel.mode && st.tsel.kind === tselKind()) { var k = pos(b).join('|'); if (st.tsel.keys[k]) delete st.tsel.keys[k]; else st.tsel.keys[k] = 1; tselPaint(); e.preventDefault(); e.stopImmediatePropagation(); return; }
+    if (lastPtr === 'mouse') {
+      var at = pos(b), o = {}; o[at.join('|')] = 1;
+      st.tsel = { keys: o, a: at, kind: tselKind() }; tselPaint();
+      e.preventDefault(); e.stopImmediatePropagation(); return;
+    }
     if (st.tsel) tselClear();
   }, true);
+  document.addEventListener('dblclick', function (e) {
+    var b = cellOf(e); if (!b) return;
+    var kd = tselKind(), at = pos(b);
+    e.preventDefault();
+    if (kd === 'tabel') openCell(at[0], at[1]);
+    else if (kd === 'sched') { var rc0 = b.getBoundingClientRect(); openSched(at[0], at[1], rc0.left, rc0.bottom + 4); }
+  });
 })();
 // Подсветка строки и столбца под курсором в Табеле и Графике
 (function () {
@@ -2095,7 +2173,7 @@ function clipBuildGrid(kind, rList, d1, d2) {
         tc.push(txt);
       } else {
         var ss = sCell(row, di) || '', tm = isWork(ss) ? sTime(row, di) : '';
-        var stxt = ss ? (ss === 'Выходной' ? 'В' : ss + (tm ? ' ' + tm : '')) : '';
+        var stxt = ss ? (ss === 'Выходной' ? 'ВЫХ' : ss + (tm ? ' ' + tm : '')) : '';
         gr.push({ text: stxt, shift: ss, hours: '', time: tm, note: '' });
         var sbg = ss === 'День' ? '#fbe6a2' : ss === 'Ночь' ? '#c9bdee' : '';
         hc.push('<td' + (sbg ? ' style="background-color:' + sbg + '"' : '') + (ss ? ' data-shift="' + esc(ss) + '"' : '') + (tm ? ' data-time="' + esc(tm) + '"' : '') + '>' + esc(stxt) + '</td>');
@@ -4241,8 +4319,12 @@ document.addEventListener('click', function (e) {
   else if (a === 'up') { st.sub = ''; load(); }
   else if (a === 'upd') confirmUpdate();
   else if (a === 'ptsave') savePtypes();
+  else if (a === 'hotkeys') openHotkeys();
+  else if (a === 'tsel_open') { var oks = tselKeys(); if (oks.length === 1) { var op0 = oks[0].split('|'), okd = tselKind(); if (okd === 'tabel') openCell(+op0[0], +op0[1]); else if (okd === 'sched') openSchedTime(+op0[0], +op0[1]); } }
+  else if (a === 'tsel_flip') { var fks = tselKeys(); if (fks.length) { var fp0 = fks[0].split('|'); shiftFlipCell(tselKind(), +fp0[0], +fp0[1]); } }
   else if (a === 'tsel_set') tselSet();
   else if (a === 'tsel_copy') clipCopySel();
+  else if (a === 'tsel_paste') { var pkd = tselKind(), pr = clipSelRect(pkd); if (pr) clipPasteFromBtn(pkd, pr.rows[0], pr.d1); }
   else if (a === 'tsel_clear') tselErase();
   else if (a === 'tsel_off') tselClear();
   else if (a && a.indexOf('ssel_') === 0) sselApply(a.slice(5));
