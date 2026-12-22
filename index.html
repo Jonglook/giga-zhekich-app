@@ -727,7 +727,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-22g';
+var APP_VER = '2026-12-22h';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -1860,7 +1860,8 @@ function openHotkeys() {
   var list = [
     [['Клик'], 'Выделить ячейку (2+ ячеек — откроются быстрые кнопки сверху)'],
     [['2× клик'], 'Открыть окно настройки ячейки (на телефоне — 1 тап)'],
-    [['Shift', 'клик'], 'Быстро переключить День ↔ Ночь'],
+    [['Shift', 'клик'], 'Выделить диапазон (строку или прямоугольник) от выбранной ячейки'],
+    [['Alt', 'клик'], 'Быстро переключить День ↔ Ночь'],
     [['Протяжка'], 'Выделить несколько ячеек мышью'],
     [['Ctrl', 'клик'], 'Точечно добавить / убрать ячейку в выделении'],
     [['Ctrl', 'S'], 'Сохранить черновик (или нажать «Готово» в окне)'],
@@ -2000,7 +2001,13 @@ function tselErase() { tselApply(function (row, day) { var c = tCell(row, day - 
     lastPtr = e.pointerType || 'mouse';
     var b = cellOf(e); if (!b || e.pointerType !== 'mouse' || e.button !== 0) return;
     var at = pos(b);
-    if (e.shiftKey) { st.tselSkip = true; e.preventDefault(); shiftFlipCell(tselKind(), at[0], at[1]); return; }
+    if (e.altKey) { st.tselSkip = true; e.preventDefault(); shiftFlipCell(tselKind(), at[0], at[1]); return; }
+    if (e.shiftKey) {
+      var kd0 = tselKind(), anc = (st.tsel && st.tsel.kind === kd0 && st.tsel.a) ? st.tsel.a : null;
+      if (anc) st.tsel = { keys: tselRect(anc, at), a: anc, kind: kd0 };
+      else { var so = {}; so[at.join('|')] = 1; st.tsel = { keys: so, a: at, kind: kd0 }; }
+      st.tselSkip = true; tselPaint(); e.preventDefault(); return;
+    }
     if (e.metaKey || e.ctrlKey) { fresh(at); var k = at.join('|'); if (st.tsel.keys[k]) delete st.tsel.keys[k]; else st.tsel.keys[k] = 1; st.tsel.a = at; st.tselSkip = true; tselPaint(); e.preventDefault(); return; }
     drag = { a: at, moved: false };
   });
@@ -2027,6 +2034,7 @@ function tselErase() { tselApply(function (row, day) { var c = tCell(row, day - 
     if (st.tsel) tselClear();
   }, true);
   document.addEventListener('dblclick', function (e) {
+    if (e.altKey || e.shiftKey || e.ctrlKey || e.metaKey) return;
     var b = cellOf(e); if (!b) return;
     var kd = tselKind(), at = pos(b);
     e.preventDefault();
