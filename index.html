@@ -46,21 +46,11 @@ button{font:inherit;cursor:pointer}
 .verb{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-bottom:10px}.verb i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}.verb.bad{color:var(--bad);border-color:var(--bad)}.updb{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:0 0 10px 6px;background:var(--card);color:var(--fg);cursor:pointer;vertical-align:top}.updb b{font-weight:600}.verb.bad i{background:var(--bad)}.verb{padding:6px;gap:0}.ibx{gap:0}.ibx .ibl{display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;vertical-align:bottom;opacity:0;filter:blur(4px);transition:max-width var(--d-open) var(--e-open),margin var(--d-open) var(--e-open),opacity .18s cubic-bezier(.23,1,.32,1),filter .18s cubic-bezier(.23,1,.32,1)}@media (hover:hover){.ibx:hover .ibl,.ibx:focus-visible .ibl{max-width:220px;margin-left:6px;opacity:1;filter:none;transition-delay:0s,0s,.06s,.06s}}@media (hover:none){.ibx .ibl{max-width:none;margin-left:6px;opacity:1;filter:none}}
 button,.row,[data-rd],[data-plan],[data-pe],[data-arch],[data-acc]{transition-property:scale,background-color,border-color,color,box-shadow,opacity;transition-duration:var(--d-press),.15s,.15s,.15s,.15s,.15s;transition-timing-function:var(--e-press),ease,ease,ease,ease,ease}
 .prs{scale:.97}
-/* меню слева: сворачивается в полоску с иконками (как Sidebar collapse) */
-.side{transition:width var(--d-soft) var(--e-soft),padding var(--d-soft) var(--e-soft);overflow-x:hidden}
-.sdh{display:flex;align-items:center;gap:6px;margin:0 0 14px}.sdh h2{margin:0 0 0 8px!important;flex:1;white-space:nowrap;overflow:hidden;transition:opacity var(--d-fade) var(--e-fade)}
-.sdt{flex:none;width:34px!important;height:34px;padding:0!important;justify-content:center;border-radius:50%!important;font-size:18px!important;margin:0!important;color:var(--mut)!important}
-.sdt i{display:inline-block;font-style:normal;transition:transform var(--d-arrow) var(--e-arrow)}
+.sdh{display:flex;align-items:center;gap:6px;margin:0 0 14px}.sdh h2{margin:0 0 0 8px!important;flex:1;white-space:nowrap;overflow:hidden}
 .side .lb{white-space:nowrap;transition:opacity var(--d-lbl) var(--e-lbl),transform var(--d-lbl) var(--e-lbl);transition-delay:calc(.06s + var(--i,0) * .04s)}
 .side button[data-tab]{position:relative;z-index:1}.side .ic{flex:none;width:22px;text-align:center}
 .side .sdp{position:absolute;left:14px;right:14px;top:0;height:0;border-radius:10px;background:var(--pill,var(--indbg));transition:transform var(--d-pill) var(--e-pill),left var(--d-soft) var(--e-soft),right var(--d-soft) var(--e-soft);will-change:transform;pointer-events:none}
 .side.hasp button.on{background:transparent!important;box-shadow:none!important}
-html.sidec .side{width:72px;padding-left:12px;padding-right:12px}
-html.sidec .sdh{flex-direction:column}html.sidec .sdh h2{opacity:0;height:0}
-html.sidec .sdt i{transform:rotate(180deg)}
-html.sidec .side .lb{opacity:0;transform:translateX(-10px);transition-delay:0s}
-html.sidec .side button[data-tab]{padding-left:13px;padding-right:13px}
-html.sidec .side .sdp{left:12px;right:12px}
 @media (prefers-reduced-motion:reduce){*{transition-property:opacity,color,background-color,border-color!important}.prs{scale:1}}
 /* фирменная тема «Евгенич» */
 html.gbrand body{background-attachment:fixed}
@@ -188,7 +178,7 @@ table.tb{border-collapse:separate;border-spacing:0;font-size:12px;min-width:100%
 .tb thead th.nm{z-index:3}
 .pmk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--mut)}.pmk input{width:64px!important;flex:none;text-align:center;padding:8px 6px}
 .lnk{border:0;background:none;padding:4px 0;font:inherit;font-size:13px;color:var(--mut);cursor:pointer;text-decoration:underline;text-underline-offset:3px}.lnk:hover{color:var(--ind)}
-.dcols{display:grid;gap:4px 14px;grid-template-columns:1fr}.dcols .list{grid-template-columns:1fr!important}@media(min-width:900px){.dcols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dcols{display:grid;gap:4px 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}.dcol{min-width:0}.dcols .list{grid-template-columns:minmax(0,1fr)!important}.dcols .row{min-width:0;max-width:100%}.dcols .row>span:first-child{min-width:0;flex:1;overflow-wrap:anywhere}
 .tb th.nmx{cursor:pointer}.tb .nm .rl{font-size:11px;font-weight:400}.tb.wide th.nm,.tb.wide td.nm{min-width:260px;max-width:none}
 .lgc input[type=text],.lgc input[type=password],.lgc input:not([type]){width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;background:#fff;color:var(--fg);outline:none}.lgc input:focus{border-color:var(--ind)}
 .lgw{min-height:calc(100vh - 40px);display:flex;align-items:center;justify-content:center;padding:20px 0}.lgc{width:100%;max-width:380px;background:var(--card);border-radius:16px;padding:26px 22px;box-shadow:0 10px 40px rgba(27,36,55,.10)}.lgt{font-size:28px;font-weight:800;text-align:center;letter-spacing:-.5px;background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}.lgs{text-align:center;color:var(--mut);margin:6px 0 16px}.lgv{display:flex;flex-direction:column;gap:8px}.lgv button{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;font-size:16px;text-align:left;cursor:pointer}.lgv button:hover{border-color:var(--ind)}.lgv i,.lgchip i{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}.lgv b{flex:1}.lgv span{color:var(--mut);font-size:20px}.lgchip{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border-radius:999px;padding:7px 14px;color:var(--fg);font-weight:600}.lgr{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;cursor:pointer}.lgr input{width:18px;height:18px}.lgb{display:block;margin:12px auto 0;border:0;background:none;color:var(--ind);font-size:14px;cursor:pointer}
@@ -269,11 +259,10 @@ details.cb>summary::before{content:none}
 .atb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;margin:0 0 10px;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .wtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}.wtop .ftabs{margin:0}
 /* «Общая информация» по неделям: на телефоне — список, на компьютере — недели колонками */
-.wkcols{display:grid;gap:14px;margin-top:16px;grid-template-columns:1fr}
-@media(min-width:700px){.wkcols{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1050px){.wkcols{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.wkc .list{grid-template-columns:1fr!important;gap:6px!important}
+.wkcols{display:grid;gap:14px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}
+.wkc{min-width:0}.wkc .list{grid-template-columns:minmax(0,1fr)!important;gap:6px!important}
 .wkh{padding:4px 6px 8px}.wkh .wkf{font-size:18px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}.wkh .wkf span{font-size:13px}.wkh .wks{font-size:12.5px}
-.row.wkd{display:block;padding:9px 12px}.row.wkd.red{box-shadow:none}.wkd.miss,.row.wkd.red.miss{box-shadow:inset 3px 0 0 var(--bad)}.row.wkd.done,.row.wkd.red.done{box-shadow:inset 3px 0 0 var(--ok)}.row.wkd.red .wl b{color:var(--red)}
+.row.wkd{display:block;padding:9px 12px;min-width:0;max-width:100%;overflow:hidden}.row.wkd.red{box-shadow:none}.wkd.miss,.row.wkd.red.miss{box-shadow:inset 3px 0 0 var(--bad)}.row.wkd.done,.row.wkd.red.done{box-shadow:inset 3px 0 0 var(--ok)}.row.wkd.red .wl b{color:var(--red)}
 .wl{display:flex;align-items:baseline;gap:6px}.wl .r{margin-left:auto}.wkn{font-style:normal;color:var(--red);margin-left:-2px}.wl2{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;white-space:nowrap;line-height:18px;height:18px;overflow:hidden}.wl2>span{overflow:hidden;text-overflow:ellipsis;min-width:0}.wl2>span:last-child{flex:none}.wl{white-space:nowrap;line-height:22px;height:22px;overflow:hidden}.wl .r{flex:none}.wl3{display:flex;align-items:center;gap:8px;margin-top:6px;height:16px;font-size:12px}.wl3 .bar2{flex:1;margin:0}.wl3 b{flex:none;font-variant-numeric:tabular-nums}
 /* окно плана */
 .sheet.wide>div{max-width:1180px}
@@ -330,8 +319,8 @@ details.cb>summary::before{content:none}
 @keyframes tIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
 .pmbt{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:12px 0 14px}.pmbt .btn{font-size:14px;padding:11px 8px;margin:0}
 @media(max-width:520px){.pmbt{grid-template-columns:1fr 1fr}.pmbt .btn:first-child{grid-column:1/-1}}
-.pmwk{display:grid;gap:8px;grid-template-columns:1fr}@media(min-width:620px){.pmwk{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1000px){.pmwk{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.pmwb{border:1px solid var(--line);border-radius:14px;padding:6px 8px;background:var(--card)}
+.pmwk{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr))}
+.pmwb{min-width:0;border:1px solid var(--line);border-radius:14px;padding:6px 8px;background:var(--card)}
 .pmwh{font-size:12px;font-weight:700;color:var(--mut);padding:2px 4px 6px;text-transform:uppercase;letter-spacing:.3px}
 .pmr{display:flex;align-items:center;gap:6px;padding:2px 3px;border-radius:9px}.pmr.red{background:color-mix(in srgb,var(--red) 8%,transparent)}
 .pmdl{width:48px;flex:none;font-size:13px}.pmr.red .pmdl{color:var(--red)}.pmdl i{font-style:normal;color:var(--red)}
@@ -544,6 +533,24 @@ html.gbrand .tb tr.nd td.okc,html.gbrand .tb tr.nd.full td{background:color-mix(
 .tb td.tsel.d>button,.tb td.tsel.n>button{background:color-mix(in srgb,var(--ind) 22%,var(--day))}.tb td.tsel.n>button{background:color-mix(in srgb,var(--ind) 22%,var(--night))}
 .tb th.dred{width:42px}
 .tb td>button{user-select:none;-webkit-user-select:none}
+/* подсветка строки и столбца под курсором в Табеле и Графике */
+.tb tbody tr.hr td{background:color-mix(in srgb,var(--ind) 7%,transparent)}
+.tb tbody td.hc{background:color-mix(in srgb,var(--ind) 7%,transparent)}
+.tb tbody tr.hr td.hc{background:color-mix(in srgb,var(--ind) 12%,transparent)}
+.tb tbody td.hcell{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ind) 55%,transparent)}
+.tb tbody tr.hr td.tt,.tb tbody td.tt.hc{background:color-mix(in srgb,var(--ind) 10%,#F9F9FB)}
+.tb tbody tr.hr td.nm{background:color-mix(in srgb,var(--ind) 12%,#fff);box-shadow:inset 3px 0 0 var(--ind)}
+.tb thead th.hc{background:color-mix(in srgb,var(--ind) 14%,#fff);box-shadow:inset 0 -2.5px 0 var(--ind);color:var(--ind)}
+.tb thead th.we.hc{color:var(--red)}
+html.glass .tb tbody tr.hr td.tt,html.glass .tb tbody td.tt.hc{background:color-mix(in srgb,var(--ind) 12%,var(--pill))}
+html.glass .tb tbody tr.hr td.nm{background:color-mix(in srgb,var(--ind) 14%,#ECE8E2)}
+html.glass .tb thead th.hc{background:color-mix(in srgb,var(--ind) 16%,#ECE8E2)}
+html.gdark .tb tbody tr.hr td,html.gdark .tb tbody td.hc{background:color-mix(in srgb,var(--ind) 10%,transparent)}
+html.gdark .tb tbody tr.hr td.hc{background:color-mix(in srgb,var(--ind) 16%,transparent)}
+html.gdark .tb tbody tr.hr td.nm{background:color-mix(in srgb,var(--ind) 22%,#262422)}
+html.gdark .tb thead th.hc{background:color-mix(in srgb,var(--ind) 24%,#262422)}
+html.gbrand .tb tbody tr.hr td.nm{background:color-mix(in srgb,var(--ind) 22%,#281911)}
+html.gbrand .tb thead th.hc{background:color-mix(in srgb,var(--ind) 24%,#281911)}
 .tselbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:31;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:14px;max-width:calc(100% - 24px);flex-wrap:wrap}
 .tselbar .tselx{border:0;background:transparent;width:32px;height:32px;border-radius:10px;color:var(--mut);display:grid;place-items:center}.tselbar .tselx:hover{background:var(--pill)}
 .mycal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
@@ -689,7 +696,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-14b';
+var APP_VER = '2026-12-22a';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -1460,12 +1467,11 @@ function viewTabel(d) {
         var c = tCell(r, di);
         if (c && di + 1 > ld) c = c[0] > 0 ? [c[0], c[1], 0] : null;
         if (c && c[0] > 0) shifts++;
-        var need = c && !(c[0] > 0) && c[2] > 0 && !r.salary && !r.perShift;
+        var need = c && !(c[0] > 0) && c[2] > 0 && !r.salary;
         var inner = c ? (need ? '<span class="needh" title="Есть начисление, часы не проставлены">' + ico('clock') + '</span>' : (c[0] || '')) : '';
         var pl = r.plan ? r.plan[di] : '';
-        if (r.perShift) inner = c && c[0] > 0 ? (SHL[c[1]] || 'Д') : (pl === 'День' || pl === 'Ночь') ? '<span class="pln" title="По графику ' + pl.toLowerCase() + ': нажмите и отметьте, работал или нет">' + SHL[pl] + '</span>' : ''; // за смену — работал или нет
         // по графику смена, а часов нет — подсказка (до последнего дня с данными)
-        if (!r.perShift && !(c && c[0] > 0) && !need && (pl === 'День' || pl === 'Ночь') && di + 1 <= ld) inner = '<span class="pls" title="По графику ' + (pl === 'День' ? 'дневная' : 'ночная') + ' смена: часы не проставлены">' + SHL[pl] + '</span>';
+        if (!(c && c[0] > 0) && !need && (pl === 'День' || pl === 'Ночь') && di + 1 <= ld) inner = '<span class="pls" title="По графику ' + (pl === 'День' ? 'дневная' : 'ночная') + ' смена: часы не проставлены">' + SHL[pl] + '</span>';
         var ih = ia && ia.h[di] ? ia.h[di] : 0;
         if (ih) inner = (inner || '') + '<i class="ia' + (c && c[0] > 0 && Math.abs(c[0] - ih) <= 0.5 ? ' ok' : '') + '" title="iiko: ' + esc(ia.s[di] || '') + '">' + String(Math.round(ih * 10) / 10).replace('.', ',') + '</i>';
         var cls = c && !need && !(r.salary && !(c[0] > 0)) ? (SHIFTCLS[c[1]] || '') : 'nomark';
@@ -1682,16 +1688,6 @@ function ctxHtml() {
   return '<div class="ctxbg" data-a="ctxclose"></div><div class="ctx" style="left:' + left + 'px;top:' + top + 'px">' + c.items.map(function (it, i) { return it.danger && /убрать|очистить|удалить|стереть/i.test(it.l) ? '<button class="dg hold" data-hold="cx|' + i + '">' + holdInner(it.l) + '</button>' : '<button data-cx="' + i + '" class="' + (it.danger ? 'dg' : '') + '">' + esc(it.l) + '</button>'; }).join('') + '</div>';
 }
 function pad2(n) { return ('0' + n).slice(-2); }
-// Оплата за смену (клининг): нажали на клетку — работал днём / ночью / не работал. Часы не важны — платится смена.
-var PERSHIFT_HOURS = 12;
-function openShiftCell(ri, day) {
-  var r = st.data.rows[ri], c = tCell(r, day - 1), cur = c && c[0] > 0 ? c[1] : '';
-  var set = function (sh) { drPut('tabel', r.name, day, sh ? { hours: PERSHIFT_HOURS, shift: sh } : { hours: 0, shift: '' }); };
-  openCtx(st.ptX || 100, st.ptY || 100, [
-    { l: (cur === 'День' ? '✓ ' : '') + 'Работал днём', fn: function () { set('День'); } },
-    { l: (cur === 'Ночь' ? '✓ ' : '') + 'Работал ночью', fn: function () { set('Ночь'); } },
-    { l: (!cur ? '✓ ' : '') + 'Не работал', fn: function () { set(''); } }]);
-}
 document.addEventListener('pointerdown', function (e) { st.ptX = e.clientX; st.ptY = e.clientY; }, true);
 // Суммы за все смены месяца — в фоне после загрузки табеля (окно смены показывает сумму сразу).
 function payCellsLoad() {
@@ -1708,7 +1704,6 @@ function iaSpan(ia, day) {
   return '<div class="pday iasp" style="margin:0 0 8px">' + rows + raw + '</div>';
 }
 function openCell(ri, day) {
-  if (st.data && st.data.rows[ri] && st.data.rows[ri].perShift && (st.data.can || {}).edit) { openShiftCell(ri, day); return; }
   var d0 = st.data, row = d0.rows[ri], c = tCell(row, day - 1), cn = d0.can || {}, date = st.year + '-' + pad2(st.month) + '-' + pad2(day);
   var canPay = isOwner() || can('pay'), ld = d0.lastDay == null ? 99 : d0.lastDay, op0 = (dr('tabel').ops[row.name + '|' + day]) || {};
   var pi = { loading: canPay, pay: c && c[2] || 0 }, cfg = d0.attCfg || { fineOpen: 1000 };
@@ -1880,6 +1875,54 @@ function tselErase() { tselApply(function (row, day) { var c = tCell(row, day - 
     if (st.tsel && st.tsel.mode && st.tsel.kind === tselKind()) { var k = pos(b).join('|'); if (st.tsel.keys[k]) delete st.tsel.keys[k]; else st.tsel.keys[k] = 1; tselPaint(); e.preventDefault(); e.stopImmediatePropagation(); return; }
     if (st.tsel) tselClear();
   }, true);
+})();
+// Подсветка строки и столбца под курсором в Табеле и Графике
+(function () {
+  var curTb = null, curRow = null, curCol = -1, curCell = null, colEls = [];
+  function clear() {
+    if (curRow) { curRow.classList.remove('hr'); curRow = null; }
+    if (colEls.length) { for (var i = 0; i < colEls.length; i++) colEls[i].classList.remove('hc'); colEls = []; }
+    if (curCell) { curCell.classList.remove('hcell'); curCell = null; }
+    curTb = null; curCol = -1;
+  }
+  document.addEventListener('pointerover', function (e) {
+    if (e.pointerType === 'touch') return;
+    var cell = e.target && e.target.closest && e.target.closest('#app table.tb td, #app table.tb th');
+    if (!cell) { clear(); return; }
+    var tr = cell.parentElement, tb = tr && tr.closest('table.tb');
+    if (!tb || tr.classList.contains('bh') || tr.classList.contains('sbh') || (cell.tagName === 'TH' && cell.classList.contains('nm'))) { clear(); return; }
+    var isHead = cell.tagName === 'TH', col = cell.cellIndex;
+    var nextRow = isHead ? null : tr, nextCol = col >= 1 ? col : -1, nextCell = (!isHead && col >= 1) ? cell : null;
+    if (tb === curTb && nextRow === curRow && nextCol === curCol && nextCell === curCell) return;
+    if (nextRow !== curRow) {
+      if (curRow) curRow.classList.remove('hr');
+      if (nextRow) nextRow.classList.add('hr');
+      curRow = nextRow;
+    }
+    if (tb !== curTb || nextCol !== curCol) {
+      for (var i = 0; i < colEls.length; i++) colEls[i].classList.remove('hc');
+      colEls = [];
+      if (nextCol >= 1) {
+        var h = tb.tHead && tb.tHead.rows[0] && tb.tHead.rows[0].cells[nextCol];
+        if (h) { h.classList.add('hc'); colEls.push(h); }
+        var rows = tb.tBodies[0] ? tb.tBodies[0].rows : [];
+        for (var j = 0; j < rows.length; j++) {
+          var r = rows[j];
+          if (r.classList.contains('bh') || r.classList.contains('sbh')) continue;
+          var c = r.cells[nextCol];
+          if (c) { c.classList.add('hc'); colEls.push(c); }
+        }
+      }
+      curTb = tb; curCol = nextCol;
+    }
+    if (nextCell !== curCell) {
+      if (curCell) curCell.classList.remove('hcell');
+      if (nextCell) nextCell.classList.add('hcell');
+      curCell = nextCell;
+    }
+  });
+  document.documentElement.addEventListener('mouseleave', clear);
+  window.addEventListener('blur', clear);
 })();
 function tNote(r, di) { var op = drOp('tabel', r.name, di + 1); return op && op.note !== undefined ? op.note : (r.notes && r.notes[di]) || ''; }
 function tDirty(r, di) { return !!(st.dr && st.dr.tabel && st.dr.tabel.key === drKey() && st.dr.tabel.ops[r.name + '|' + (di + 1)]); }
@@ -3521,7 +3564,7 @@ function navHtml() {
   var items = navItems(); if (items.length < 2) return { side: '', tabs: '' };
   var cur = st.tab, bar = items.length > 5 ? items.slice(0, 4).concat(['more']) : items;
   var onMore = cur === 'more' || (items.length > 5 && items.slice(4).indexOf(cur) >= 0);
-  var side = '<div class="sdh"><h2>Гига-Жекич</h2><button class="sdt" data-a="sidetog" title="Свернуть или развернуть меню"><i>‹</i></button></div><i class="sdp"></i>' + vpickHtml() + items.map(function (k, i) { return '<button data-tab="' + k + '" style="--i:' + i + '" title="' + esc(lab(k)) + '"><span class="ic">' + ico(NAVLAB[k][0]) + '</span><span class="lb">' + esc(lab(k)) + '</span></button>'; }).join('') ;
+  var side = '<div class="sdh"><h2>Гига-Жекич</h2></div><i class="sdp"></i>' + vpickHtml() + items.map(function (k, i) { return '<button data-tab="' + k + '" style="--i:' + i + '" title="' + esc(lab(k)) + '"><span class="ic">' + ico(NAVLAB[k][0]) + '</span><span class="lb">' + esc(lab(k)) + '</span></button>'; }).join('') ;
   var tabs = '<div class="tabs">' + bar.map(function (k) { return '<button data-tab="' + k + '" class="' + ((k === 'more' ? onMore : cur === k) ? 'on' : '') + '"><i>' + ico(NAVLAB[k][0]) + '</i>' + esc(lab(k)) + '</button>'; }).join('') + '</div>';
   return { side: side, tabs: tabs };
 }
@@ -3711,7 +3754,6 @@ document.addEventListener('click', function (e) {
   if (t.hasAttribute('data-lg')) { lgAct(t.getAttribute('data-lg')); return; }
   if (t.hasAttribute('data-acc')) { openAcc(t.getAttribute('data-acc')); return; }
   if (a === 'logout') { logout(); return; }
-  if (a === 'sidetog') { var sc = document.documentElement.classList.toggle('sidec'); lsSet('gj_sidec', sc ? '1' : ''); [60, 160, 280, 420, 600, 800].forEach(function (ms) { setTimeout(function () { sidePill(true); }, ms); }); return; } // подсветка следует за пунктом, пока меню сворачивается
   if (a === 'accadd') { openAcc(''); return; }
   if (t.hasAttribute('data-cx')) { var it = st.ctx.items[Number(t.getAttribute('data-cx'))]; st.ctx = null; render(); it.fn(); return; }
   if (a === 'ctxclose') { st.ctx = null; render(); return; }
