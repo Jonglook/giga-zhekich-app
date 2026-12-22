@@ -192,7 +192,7 @@ table.tb{border-collapse:separate;border-spacing:0;font-size:12px;min-width:100%
 .tb td button small{display:block;color:rgba(27,36,55,.65);font-size:10px}
 .tb td.nomark button{background:none}
 .tb td .stm{display:block;font-size:9px;font-weight:600;line-height:1;opacity:.8;letter-spacing:-.2px}
-.tb td.d,.tb td.n{padding:3px;background:none}.tb td.d>div,.tb td.n>div{border-radius:6px;height:100%;display:flex;align-items:center;justify-content:center;box-sizing:border-box}.tb td.d>div{background:var(--day);color:#1C1C1E}.tb td.n>div{background:var(--night);color:#1C1C1E}.tb td.o{padding:3px;background:none}.tb td.o button,.tb td.o>div{border-radius:6px;border:1.5px dashed var(--bad);color:var(--bad)!important;font-weight:700;background:color-mix(in srgb,var(--bad) 10%,transparent)}.tb td.o>div{height:100%;display:flex;align-items:center;justify-content:center;box-sizing:border-box}.tb td.d button,.tb td.n button{border-radius:6px}
+.tb td.d,.tb td.n{padding:3px;background:none}.tb td.d>div,.tb td.n>div{border-radius:6px;height:100%;display:flex;align-items:center;justify-content:center;box-sizing:border-box}.tb td.d>div{background:var(--day);color:#1C1C1E}.tb td.n>div{background:var(--night);color:#1C1C1E}.tb td.o{padding:3px;background:none}.tb td.o button,.tb td.o>div{border-radius:6px;border:0;color:var(--bad)!important;font-weight:700;background:color-mix(in srgb,var(--bad) 16%,transparent)}.tb td.o>div{height:100%;display:flex;align-items:center;justify-content:center;box-sizing:border-box}.tb td.d button,.tb td.n button{border-radius:6px}
 .sheet{position:fixed;inset:0;background:rgba(20,28,48,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9}
 .sheet>div{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:12px 18px calc(20px + env(safe-area-inset-bottom))}
 .sheet>div:before{content:'';display:block;width:36px;height:5px;border-radius:3px;background:#D1D1D6;margin:0 auto 12px}
@@ -248,7 +248,8 @@ details.cb>summary::before{content:none}
 .tb tr.nd td{background:#FFF4F4;color:var(--red);font-weight:700;font-size:11px;height:26px}
 .tb tr.nd td.nm{background:#FFF4F4}
 .tb td.nm[data-ctx],.tb tr.bh td.nm[data-ctx]{cursor:context-menu}
-.ctxbg{position:fixed;inset:0;z-index:19}
+.tb td.ctxon{box-shadow:inset 0 0 0 2px var(--ind)!important;background:color-mix(in srgb,var(--ind) 16%,transparent)!important}
+.tb td.nm.ctxon{box-shadow:inset 3px 0 0 var(--ind),inset 0 0 0 1.5px color-mix(in srgb,var(--ind) 55%,transparent)!important}
 .ctx{position:fixed;z-index:20;background:#fff;border-radius:14px;box-shadow:0 10px 40px rgba(20,28,48,.28);padding:6px;min-width:220px}
 /* черновик табеля/графика */
 .tb td.drf{outline:none}td.drf>button,td.drf>div{outline:2px dashed var(--ind);outline-offset:-2px;border-radius:6px}
@@ -709,7 +710,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-22c';
+var APP_VER = '2026-12-22d';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -1507,7 +1508,7 @@ function viewSched(d) {
   return top + '<div id="tselhost"></div><div class="tw"><table class="tb">' + head + body + '</tbody></table></div>';
 }
 // Нажатие на ячейку графика: пусто → День → Ночь → пусто. Сохраняется кнопкой «Сохранить».
-function openSched(ri, day, x, y) { openCtx(x || 100, y || 100, schedItems(ri, day)); }
+function openSched(ri, day, x, y) { openCtx(x || 100, y || 100, schedItems(ri, day), 'sc|' + ri + '|' + day); }
 function schedItems(ri, day) {
   var row = st.data.rows[ri], cur = sCell(row, day - 1) || '', own = sTime(row, day - 1), ui = st.data.ui, mk = function (v) { var t = shiftAt(v, '', ui); return (cur === v && !own ? '✓ ' : '') + v + (t ? ' · ' + t : ''); };
   return [
@@ -1535,7 +1536,7 @@ function ctxFor(t, x, y) {
     var row = d.rows[+p[1]], day = +p[2], c = tCell(row, day - 1);
     items.push({ l: 'Поставить или изменить смену', fn: function () { openCell(+p[1], day); } });
     if (c && c[0]) items.push({ l: 'Убрать смену', danger: true, noHold: true, fn: function () { confirmRemoveShift(row, day); } });
-    if (tDirty(row, day - 1)) items.push({ l: 'Вернуть как было', fn: function () { delete dr('tabel').ops[row.name + '|' + day]; render(); } });
+    if (tDirty(row, day - 1)) items.push({ l: 'Вернуть как было', fn: function () { drSnap('tabel'); delete dr('tabel').ops[row.name + '|' + day]; render(); } });
     items.push({ l: 'Скопировать', fn: function () { if (st.tsel && st.tsel.kind === 'tabel' && st.tsel.keys[p[1] + '|' + day]) clipCopySel(); else clipCopy('tabel', [+p[1]], day, day); } });
     items.push({ l: 'Вставить', fn: function () { clipPasteFromBtn('tabel', +p[1], day); } });
     items.push({ l: 'Выделить несколько', fn: function () { var k0 = p[1] + '|' + day, o = {}; o[k0] = 1; st.tsel = { keys: o, a: [+p[1], day], mode: true, kind: 'tabel' }; tselPaint(); } });
@@ -1572,7 +1573,7 @@ function ctxFor(t, x, y) {
       items.push({ l: fired ? 'Вернуть на работу' : 'Уволить', danger: !fired, fn: function () { if (fired) unfireEmp(it.name); else fireEmp(it.name, it.role); } });
     }
   }
-  if (items.length) openCtx(x, y, items);
+  if (items.length) openCtx(x, y, items, t.getAttribute('data-ctx'));
 }
 function saveUi(patch) {
   var ui = Object.assign({}, st.data.ui, patch);
@@ -1664,12 +1665,34 @@ function confirmDo(title, note, label, fn) {
   var isDng = /удал|стер|убр|очист|отклон|отмен/i.test(label);
   openModal({ title: title, note: note, busyText: 'Выполняю…', closeAll: true, actions: [{ label: label, danger: isDng, run: fn }, { label: 'Отмена', sec: true }] });
 }
-function openCtx(x, y, items) { st.ctx = { x: x, y: y, items: items }; render(); }
-function ctxHtml() {
-  if (!st.ctx) return '';
-  var c = st.ctx, left = Math.max(8, Math.min(c.x || 0, window.innerWidth - 250)), top = Math.max(8, Math.min(c.y || 0, window.innerHeight - c.items.length * 46 - 24));
-  return '<div class="ctxbg" data-a="ctxclose"></div><div class="ctx" style="left:' + left + 'px;top:' + top + 'px">' + c.items.map(function (it, i) { return '<button data-cx="' + i + '" class="' + (it.danger ? 'dg' : '') + '">' + esc(it.l) + '</button>'; }).join('') + '</div>';
+function openCtx(x, y, items, anchor) { st.ctx = { x: x, y: y, items: items, anchor: anchor || '' }; ctxPaint(); }
+function ctxClose() {
+  st.ctx = null;
+  var el = document.getElementById('ctxpop'); if (el) el.remove();
+  [].forEach.call(document.querySelectorAll('#app .ctxon'), function (n) { n.classList.remove('ctxon'); });
 }
+function ctxPaint() {
+  [].forEach.call(document.querySelectorAll('#app .ctxon'), function (n) { n.classList.remove('ctxon'); });
+  var old = document.getElementById('ctxpop'); if (old) old.remove();
+  var c = st.ctx; if (!c) return;
+  if (c.anchor) {
+    var anc = document.querySelector('#app [data-ctx="' + String(c.anchor).replace(/"/g, '\\"') + '"]');
+    if (anc) anc.classList.add('ctxon');
+  }
+  var left = Math.max(8, Math.min(c.x || 0, window.innerWidth - 250)), top = Math.max(8, Math.min(c.y || 0, window.innerHeight - c.items.length * 46 - 24));
+  var box = document.createElement('div');
+  box.id = 'ctxpop'; box.className = 'ctx'; box.style.left = left + 'px'; box.style.top = top + 'px';
+  box.innerHTML = c.items.map(function (it, i) { return '<button data-cx="' + i + '" class="' + (it.danger ? 'dg' : '') + '">' + esc(it.l) + '</button>'; }).join('');
+  document.body.appendChild(box);
+  if (!c._seen) {
+    c._seen = true;
+    if (typeof motionOk === 'function' && motionOk()) {
+      box.style.transformOrigin = (c.x > innerWidth / 2 ? '100%' : '0%') + ' 0%';
+      box.animate([{ opacity: 0, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: DROP_MS, easing: EASE_TD });
+    }
+  }
+}
+function ctxHtml() { return ''; }
 function pad2(n) { return ('0' + n).slice(-2); }
 document.addEventListener('pointerdown', function (e) { st.ptX = e.clientX; st.ptY = e.clientY; }, true);
 // Суммы за все смены месяца — в фоне после загрузки табеля (окно смены показывает сумму сразу).
@@ -1723,6 +1746,7 @@ function openCell(ri, day) {
         var fa = String(v.fineAmt == null ? '' : v.fineAmt).replace(/[\s₽]/g, '').replace(',', '.');
         if (fa !== '') { if (!(Number(fa) > 0)) throw new Error('Штраф: числом больше нуля.'); x.fine = { why: 'own', amount: Number(fa), text: String(v.fineTxt || '').trim() || 'штраф' }; }
       }
+      drSnap('tabel');
       var o = dr('tabel').ops, k = row.name + '|' + day;
       if (Object.keys(x).length > 2) o[k] = x; else delete o[k];
     } });
@@ -1761,12 +1785,33 @@ function drKey() { return st.venue + '|' + st.year + '|' + st.month; }
 function dr(kind) { st.dr = st.dr || {}; var d = st.dr[kind]; if (!d || d.key !== drKey()) d = st.dr[kind] = { key: drKey(), ops: {} }; return d; }
 function drN(kind) { var d = st.dr && st.dr[kind]; return d ? Object.keys(d.ops).length : 0; }
 function drAny() { return drN('tabel') + drN('sched'); }
+function drSnap(kind) {
+  var d = dr(kind), raw = JSON.stringify(d.ops);
+  st.drUndo = st.drUndo || {};
+  var u = st.drUndo[kind];
+  if (!u || u.key !== d.key) u = st.drUndo[kind] = { key: d.key, list: [] };
+  if (u.list.length && u.list[u.list.length - 1] === raw) return;
+  u.list.push(raw); if (u.list.length > 30) u.list.shift();
+}
+function drUndoStep(kind) {
+  var d = dr(kind), u = st.drUndo && st.drUndo[kind];
+  if (!u || u.key !== d.key || !u.list.length) return false;
+  var raw = u.list.pop();
+  d.ops = JSON.parse(raw);
+  render();
+  notify('Отменено', 'Шаг назад (Ctrl+Z)');
+  return true;
+}
 function drPut(kind, name, day, patch) {
+  drSnap(kind);
   var o = dr(kind).ops, k = name + '|' + day, x = o[k] || { name: name, day: day };
   Object.keys(patch).forEach(function (f) { x[f] = patch[f]; });
   o[k] = x; render();
 }
-function drClear(kind) { if (kind) { if (st.dr) delete st.dr[kind]; } else st.dr = {}; }
+function drClear(kind) {
+  if (kind) { if (st.dr) delete st.dr[kind]; if (st.drUndo) delete st.drUndo[kind]; }
+  else { st.dr = {}; st.drUndo = {}; }
+}
 // Сохранение в фоне: изменения уходят на сервер, а человек может сразу идти в другой раздел.
 // Пока идёт сохранение, ячейки показывают отправленные значения (st.drPend), внизу — плашка «Сохраняю…».
 function drPendOp(kind, name, day) {
@@ -1816,6 +1861,7 @@ function tselPaint() {
   bar.innerHTML = '<b>Выбрано: ' + n + '</b>' + (n ? btns : '<span class="mut">нажимайте клетки</span>') + '<button type="button" class="tselx" data-a="tsel_off" aria-label="Снять выделение">' + ico('x') + '</button>';
 }
 function tselApply(patchOf) {
+  drSnap('tabel');
   var d = st.data, o = dr('tabel').ops;
   tselKeys().forEach(function (k) {
     var p = k.split('|'), row = d.rows[+p[0]], day = +p[1]; if (!row) return;
@@ -1835,6 +1881,7 @@ function tselSet() {
     } }] });
 }
 function sselApply(sh) {
+  drSnap('sched');
   var d = st.data, o = dr('sched').ops;
   tselKeys().forEach(function (k) {
     var p = k.split('|'), row = d.rows[+p[0]], day = +p[1]; if (!row) return;
@@ -1845,6 +1892,33 @@ function sselApply(sh) {
   });
   tselClear(); render();
 }
+function shiftFlipCell(kd, ri, day) {
+  var d = st.data; if (!d || !kd || !(d.can || {}).edit) return;
+  var targets = (st.tsel && st.tsel.kind === kd && st.tsel.keys[ri + '|' + day] && tselKeys().length >= 2) ? tselKeys() : [ri + '|' + day];
+  var changed = 0, o = dr(kd).ops;
+  drSnap(kd);
+  targets.forEach(function (tk) {
+    var tp = tk.split('|'), rIdx = +tp[0], dNum = +tp[1], row = d.rows[rIdx]; if (!row) return;
+    var di = dNum - 1, key = row.name + '|' + dNum;
+    if (kd === 'tabel') {
+      var c = tCell(row, di); if (!(c && c[0] > 0)) return;
+      var nextSh = c[1] === 'Ночь' ? 'День' : 'Ночь', orig = row.cells[di], curOp = o[key] || { name: row.name, day: dNum };
+      var next = Object.assign({}, curOp, { hours: c[0], shift: nextSh });
+      var sameOrig = orig && Number(orig[0] || 0) === next.hours && (orig[1] || '') === next.shift;
+      if (sameOrig && next.note === undefined && next.pay === undefined && !next.fine) delete o[key];
+      else o[key] = next;
+      changed++;
+    } else {
+      var s0 = sCell(row, di) || '', nextS = s0 === 'День' ? 'Ночь' : 'День';
+      var origS = row.cells[di] || '', origT = (row.times && row.times[di]) || '';
+      if (nextS === origS && !origT) delete o[key];
+      else o[key] = { name: row.name, day: dNum, shift: nextS, time: '' };
+      changed++;
+    }
+  });
+  if (changed) render();
+  else if (kd === 'tabel') notify('Пустая ячейка', 'Чтобы переключить День ↔ Ночь, сначала поставьте часы.');
+}
 function tselErase() { tselApply(function (row, day) { var c = tCell(row, day - 1); return c && c[0] ? { hours: 0, shift: '' } : null; }); }
 (function () {
   var drag = null;
@@ -1854,7 +1928,7 @@ function tselErase() { tselApply(function (row, day) { var c = tCell(row, day - 
   document.addEventListener('pointerdown', function (e) {
     var b = cellOf(e); if (!b || e.pointerType !== 'mouse' || e.button !== 0) return;
     var at = pos(b);
-    if (e.shiftKey && st.tsel && st.tsel.a && st.tsel.kind === tselKind()) { st.tsel.keys = tselRect(st.tsel.a, at); st.tselSkip = true; tselPaint(); e.preventDefault(); return; }
+    if (e.shiftKey) { st.tselSkip = true; e.preventDefault(); shiftFlipCell(tselKind(), at[0], at[1]); return; }
     if (e.metaKey || e.ctrlKey) { fresh(at); var k = at.join('|'); if (st.tsel.keys[k]) delete st.tsel.keys[k]; else st.tsel.keys[k] = 1; st.tsel.a = at; st.tselSkip = true; tselPaint(); e.preventDefault(); return; }
     drag = { a: at, moved: false };
   });
@@ -1864,7 +1938,7 @@ function tselErase() { tselApply(function (row, day) { var c = tCell(row, day - 
     drag.moved = true; st.tsel = { keys: tselRect(drag.a, at), a: drag.a, kind: tselKind() }; tselPaint();
   });
   document.addEventListener('pointerup', function () { if (drag && drag.moved) st.tselSkip = true; drag = null; });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.tsel && !st.m) { tselClear(); e.stopImmediatePropagation(); } }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.tsel && !st.m && !st.ctx && !st.cal) { tselClear(); e.stopImmediatePropagation(); } }, true);
   document.addEventListener('click', function (e) { // щелчок по клетке при выделении — не открывать окно
     var b = cellOf(e);
     if (st.tselSkip) { st.tselSkip = false; if (b) { e.preventDefault(); e.stopImmediatePropagation(); } return; }
@@ -2069,6 +2143,7 @@ function clipApply(kind, startRi, startDay, grid) {
   var d = st.data; if (!d || !grid || !grid.length || !(d.can || {}).edit) return;
   var order = visRowOrder(kind), si = order.indexOf(startRi); if (si < 0) return;
   var o = dr(kind).ops, nDay = 0, nNight = 0, nOff = 0, nClr = 0, nSkip = 0;
+  drSnap(kind);
   grid.forEach(function (gr, rOff) {
     var ri = order[si + rOff]; if (ri === undefined) return;
     var row = d.rows[ri]; if (!row) return;
@@ -2306,6 +2381,7 @@ function attTools(d) {
 }
 function attFill() {
   var d = st.data, x = attOf(); if (!x) return;
+  drSnap('tabel');
   var ld = d.lastDay == null ? d.days : d.lastDay, n = 0, o = dr('tabel').ops;
   d.rows.forEach(function (r) {
     var ia = (x.people || {})[r.name]; if (!ia) return;
@@ -3848,13 +3924,6 @@ function motionIn() {
     sh.animate([{ opacity: 0 }, { opacity: 1 }], { duration: MOTION.open[0], easing: EASE.out });
     if (sh.firstElementChild) sh.firstElementChild.animate(mob ? [{ transform: 'translateY(100%)' }, { transform: 'none' }] : [{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], mob ? { duration: 400, easing: EASE.drawer } : { duration: MOTION.open[0], easing: EASE.out });
   }
-  var cx = document.querySelector('.ctx');
-  if (st.ctx && cx && !st.ctx._seen) { // меню у ячейки — раскрывается от места нажатия
-    st.ctx._seen = true; var bg = document.querySelector('.ctxbg');
-    cx.style.transformOrigin = (st.ctx.x > innerWidth / 2 ? '100%' : '0%') + ' 0%';
-    cx.animate(motionOk() ? [{ opacity: 0, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }] : [{ opacity: 0 }, { opacity: 1 }], { duration: DROP_MS, easing: EASE_TD });
-    if (bg) bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DROP_MS, easing: EASE_TD });
-  }
 }
 // Подсветка выбранного пункта меню: классы ставятся на месте (меню не перерисовывается), «пилюля» едет transform'ом —
 // движение идёт на видеокарте и не ждёт, пока отрисуется тяжёлый раздел (табель). Высота без анимации.
@@ -3923,7 +3992,7 @@ function render() {
   var tw2 = app.querySelector('.tw'); if (tw2 && scroll) { tw2.scrollLeft = scroll[0]; tw2.scrollTop = scroll[1]; }
   var vs = document.getElementById('vsel'); if (vs) vs.onchange = function () { setVenue(vs.value); };
   var vs2 = document.getElementById('vsel2'); if (vs2) vs2.onchange = function () { setVenue(vs2.value); };
-  foldKeep(); tourPanel(); tourMark(); fitCards(); motionIn(); wheelInit(); tselPaint();
+  foldKeep(); tourPanel(); tourMark(); fitCards(); motionIn(); wheelInit(); tselPaint(); ctxPaint();
   try { if (tg) { if (drAny() || drPendN()) tg.enableClosingConfirmation && tg.enableClosingConfirmation(); else tg.disableClosingConfirmation && tg.disableClosingConfirmation(); } } catch (eC) {}
   if (!st.loading && st.data) prefetch();
 }
@@ -3982,8 +4051,19 @@ document.addEventListener('touchend', function () {
   if (dy > 90) { if (st.m && st.m.prev) modalBack(); else closeModal(); return; }
   b.classList.add('snap'); b.style.transform = ''; setTimeout(function () { b.classList.remove('snap'); }, 220);
 });
-// правая кнопка и долгое нажатие
-document.addEventListener('contextmenu', function (e) { var t = e.target.closest && e.target.closest('[data-ctx]'); if (!t || !st.me) return; e.preventDefault(); ctxFor(t, e.clientX, e.clientY); });
+// правая кнопка и долгое нажатие (неблокирующее меню: можно сразу кликнуть по другой ячейке)
+document.addEventListener('contextmenu', function (e) {
+  if (e.target.closest && e.target.closest('.ctx')) { e.preventDefault(); return; }
+  var t = e.target.closest && e.target.closest('[data-ctx]');
+  if (!t || !st.me) { if (st.ctx) ctxClose(); return; }
+  e.preventDefault(); ctxFor(t, e.clientX, e.clientY);
+});
+document.addEventListener('pointerdown', function (e) {
+  if (!st.ctx) return;
+  if (e.button !== 0 && e.pointerType === 'mouse') return;
+  if (e.target.closest && e.target.closest('.ctx')) return;
+  ctxClose();
+}, true);
 var lpTimer = null, lpFired = false;
 document.addEventListener('touchstart', function (e) {
   var t = e.target.closest && e.target.closest('[data-ctx]'); if (!t) return; var pt = e.touches[0]; lpFired = false;
@@ -3991,12 +4071,59 @@ document.addEventListener('touchstart', function (e) {
 }, { passive: true });
 ['touchend', 'touchmove', 'touchcancel'].forEach(function (ev) { document.addEventListener(ev, function () { clearTimeout(lpTimer); }, { passive: true }); });
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape' && st.m && ddClose()) { e.stopImmediatePropagation(); return; }
-  if (e.key === 'Escape' && st.ctx) { st.ctx = null; render(); }
+  var mod = e.ctrlKey || e.metaKey;
+  var ae = document.activeElement, tag = ae && ae.tagName, inInp = tag === 'INPUT' || tag === 'TEXTAREA' || (ae && ae.isContentEditable);
+  if (e.key === 'Escape') {
+    if (st.m && ddClose()) { e.stopImmediatePropagation(); return; }
+    if (st.cal) { st.cal = null; render(); e.stopImmediatePropagation(); return; }
+    if (st.ctx) { ctxClose(); e.stopImmediatePropagation(); return; }
+    if (st.m && !st.m.busy) { if (st.m.prev) modalBack(); else closeModal(); e.stopImmediatePropagation(); return; }
+    if (st.tsel) { tselClear(); e.stopImmediatePropagation(); return; }
+  }
+  if (mod && !e.altKey && e.code === 'KeyS') {
+    e.preventDefault();
+    if (st.m && !st.m.busy && !st.m.done) {
+      var sIdx = -1;
+      (st.m.actions || []).forEach(function (a, i) { if (sIdx < 0 && a.run && !a.sec && !a.danger && !/^(\s*)?(удалить|стереть|убрать)/i.test(a.label)) sIdx = i; });
+      if (sIdx >= 0) runAction(sIdx);
+      return;
+    }
+    var kdS = tselKind();
+    if (kdS) {
+      if (drN(kdS) > 0) drSave(kdS).catch(function () {});
+      else notify('Всё сохранено', 'Нет несохранённых изменений.');
+    }
+    return;
+  }
+  if (mod && !e.altKey && !e.shiftKey && e.code === 'KeyZ' && !inInp && !st.m && !st.ctx && !st.cal) {
+    var kdZ = tselKind();
+    if (kdZ) {
+      e.preventDefault();
+      if (!drUndoStep(kdZ)) notify('Нечего отменять', 'История правок пуста.');
+      return;
+    }
+  }
+  if (!mod && !e.altKey && (e.key === 'Delete' || e.key === 'Backspace') && !inInp && !st.m && !st.ctx && !st.cal) {
+    var kdD = tselKind();
+    if (kdD && st.tsel && st.tsel.kind === kdD && tselKeys().length && st.data && (st.data.can || {}).edit) {
+      e.preventDefault();
+      if (kdD === 'tabel') tselErase(); else sselApply('');
+      return;
+    }
+  }
+  if (e.altKey && !mod && !inInp && !st.m && !st.ctx && !st.cal && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+    var mv = ['my', 'myt', 'myp', 'rev', 'wait', 'fot', 'tabel', 'sched', 'dash'].indexOf(view()) >= 0;
+    if (mv) {
+      e.preventDefault();
+      var step = e.key === 'ArrowLeft' ? -1 : 1;
+      if (step > 0 && nextLocked()) { toast('График на ' + MONTHS[st.month % 12].toLowerCase() + ' ещё не составлен'); return; }
+      if (drAny()) drAsk(function () { shiftMonth(step); }); else shiftMonth(step);
+      return;
+    }
+  }
   if (e.key === 'Enter' && st.login && /^lg_/.test((e.target && e.target.id) || '')) { e.preventDefault(); lgAct(st.login.step === 'setup' ? 'setup' : 'go'); return; }
   if (e.key === 'Enter' && !e.isComposing && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && st.m && !st.m.busy && !st.m.done && !st.ctx && !st.cal) {
     if (st.m.fields && st.m.fields.some(function (x) { return x.open; })) return;
-    var ae = document.activeElement, tag = ae && ae.tagName;
     if (tag === 'TEXTAREA' || tag === 'BUTTON' || tag === 'SELECT' || tag === 'SUMMARY' || tag === 'A') return;
     if (ae && ae.closest && ae.closest('.whcol')) return;
     var idx = -1;
@@ -4054,8 +4181,8 @@ document.addEventListener('click', function (e) {
   if (t.hasAttribute('data-acc')) { openAcc(t.getAttribute('data-acc')); return; }
   if (a === 'logout') { logout(); return; }
   if (a === 'accadd') { openAcc(''); return; }
-  if (t.hasAttribute('data-cx')) { var it = st.ctx.items[Number(t.getAttribute('data-cx'))]; st.ctx = null; render(); it.fn(); return; }
-  if (a === 'ctxclose') { st.ctx = null; render(); return; }
+  if (t.hasAttribute('data-cx')) { var it = st.ctx && st.ctx.items[Number(t.getAttribute('data-cx'))]; ctxClose(); if (it) it.fn(); return; }
+  if (a === 'ctxclose') { ctxClose(); return; }
   if (t.hasAttribute('data-act')) { runAction(Number(t.getAttribute('data-act'))); return; }
   if (t.hasAttribute('data-cal')) { var cp = t.getAttribute('data-cal'), cq = cp.indexOf('|'); if (cp === 'bg') { if (e.target !== t) return; cp = 'close'; cq = -1; } calAct(cq < 0 ? cp : cp.substr(0, cq), cq < 0 ? '' : cp.substr(cq + 1)); return; }
   if (t.hasAttribute('data-dp')) { pickDate(t.getAttribute('data-dp')); return; }
