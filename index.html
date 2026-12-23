@@ -225,7 +225,6 @@ input[type=text],input[type=number],input[type=password],input[type=date],input[
 .pfold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--pill);font-weight:700;font-size:15px;user-select:none;transition:background .15s ease,border-color .15s ease}
 .pfold>summary::-webkit-details-marker{display:none}
 .pfold>summary:hover{border-color:color-mix(in srgb,var(--ind) 40%,var(--line))}
-.pfold>summary .pfc{font-size:12px;font-weight:600;color:var(--mut);padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--fg) 7%,transparent)}
 .pfold>summary:after{content:'';width:7px;height:7px;margin-left:auto;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg);transition:transform .18s ease}
 .pfold[open]>summary:after{transform:rotate(45deg)}
 .pfold>.pfb{margin-top:8px}
@@ -292,9 +291,9 @@ details.cb>summary::before{content:none}
 .wl{display:flex;align-items:baseline;gap:6px}.wl .r{margin-left:auto}.wkn{font-style:normal;color:var(--red);margin-left:-2px}.wl2{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;white-space:nowrap;line-height:18px;height:18px;overflow:hidden}.wl2>span{overflow:hidden;text-overflow:ellipsis;min-width:0}.wl2>span:last-child{flex:none}.wl{white-space:nowrap;line-height:22px;height:22px;overflow:hidden}.wl .r{flex:none}.wl3{display:flex;align-items:center;gap:8px;margin-top:6px;height:16px;font-size:12px}.wl3 .bar2{flex:1;margin:0}.wl3 b{flex:none;font-variant-numeric:tabular-nums}
 /* окно плана */
 .sheet.wide>div{max-width:1180px}
-.pmtop{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.pmtop .pmg,.pmtop .btn[data-a=pmsplit]{grid-column:1/-1}.pmtop .btn{margin:0;font-size:14px;padding:11px 10px}.pmg .f{display:block}
-@media(min-width:760px){.pmtop{grid-template-columns:2fr 1.3fr 1fr 1fr;align-items:end}.pmtop .pmg,.pmtop .btn[data-a=pmsplit]{grid-column:auto}}
-.pmbot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}.pmbot .pmfoot{margin:0;display:flex;gap:18px;font-size:14px}
+.pmtop{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}.pmtop .pmg,.pmtop .btn[data-a=pmsplit]{grid-column:1/-1}.pmtop .btn{margin:0;font-size:14px;padding:11px 10px}.pmg .f{display:block;margin:0 0 6px;line-height:1.3}.pmg input{margin:0}
+@media(min-width:760px){.pmtop{grid-template-columns:2fr 1.2fr 1fr;align-items:end}.pmtop .pmg,.pmtop .btn[data-a=pmsplit]{grid-column:auto}}
+.pmbot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}.pmbot .pmfoot{margin:0;padding:9px 14px;display:flex;gap:20px;flex-wrap:wrap;font-size:14px}.pmbot .pmfoot>span{display:inline-flex;align-items:baseline;gap:6px}
 .fhalf{display:inline-block;vertical-align:bottom;width:calc(50% - 6px)}.fhalf.r{margin-left:12px}@media(max-width:420px){.fhalf{width:100%}.fhalf.r{margin-left:0}}
 .sheet .mx{position:sticky;top:0;float:right;width:34px;height:34px;border-radius:50%;border:0;background:var(--pill,#F2F2F7);color:var(--fg);font-size:15px;cursor:pointer;z-index:2}
 .sheet .mback{display:inline-block;border:0;background:none;color:var(--ind);font:inherit;font-size:15px;font-weight:600;padding:2px 0 10px;cursor:pointer}
@@ -344,6 +343,15 @@ details.cb>summary::before{content:none}
 .pmwb{min-width:0;border:1px solid var(--line);border-radius:14px;padding:6px 8px;background:var(--card)}
 .pmwh{font-size:12px;font-weight:700;color:var(--mut);padding:2px 4px 6px;text-transform:uppercase;letter-spacing:.3px}
 .pmr{display:flex;align-items:center;gap:6px;padding:2px 3px;border-radius:9px}.pmr.red{background:color-mix(in srgb,var(--red) 8%,transparent)}
+.pmr.pmsel{background:color-mix(in srgb,var(--ind) 14%,transparent);box-shadow:inset 0 0 0 1.5px var(--ind)}
+.pmr.pmsel input{border-color:color-mix(in srgb,var(--ind) 55%,var(--line))}
+.pmwk.pm-dragging{user-select:none;-webkit-user-select:none}
+#pmselhost{min-height:46px;display:flex;align-items:center;margin:0 0 8px}
+#pmselhost:empty::before{content:'Протяните по дням, чтобы выделить диапазон, или вставьте значения (Ctrl+V)';font-size:12.5px;color:var(--mut)}
+.pmselbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 8px 5px 12px;min-height:46px;margin:0;width:100%;border-radius:12px;background:var(--pill);border:1px solid color-mix(in srgb,var(--ind) 38%,var(--line));font-size:13px;box-sizing:border-box}
+.pmselbar input{width:128px;margin:0!important;padding:5px 9px!important;font-size:13px!important;text-align:right;font-variant-numeric:tabular-nums}
+.pmselbar .btn.sm{padding:5px 10px;font-size:12.5px;border-radius:8px;margin:0}
+.pmselbar .tselx{margin-left:auto;border:0;background:transparent;width:28px;height:28px;border-radius:8px;color:var(--mut);display:grid;place-items:center;cursor:pointer}.pmselbar .tselx:hover{background:var(--line)}
 .pmdl{width:48px;flex:none;font-size:13px}.pmr.red .pmdl{color:var(--red)}.pmdl i{font-style:normal;color:var(--red)}
 .pmr input{flex:1;min-width:0;margin:0!important;padding:6px 8px!important;font-size:14px!important;text-align:right;font-variant-numeric:tabular-nums}
 .pmx{flex:none;border:1px solid var(--line);background:none;color:var(--mut);border-radius:999px;padding:4px 7px;font-size:11px;cursor:pointer}.pmx.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
@@ -735,7 +743,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-23a';
+var APP_VER = '2026-12-23b';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -1671,7 +1679,7 @@ function showEmp(name, onlyDay) {
           return '<label class="chk1"><input type="checkbox" data-kp="' + i + '"' + (it.on ? ' checked' : '') + (ed ? '' : ' disabled') + '><span style="flex:1">' + esc(it.label.replace(/\s*\(руб[^)]*\)/i, '')) + '</span>' + money(it.amount) + '</label>';
         }).join('') + '</div>';
       }
-      if (days.length) h += '<details class="pfold"><summary><span>' + (x.salary ? 'Начисления' : 'По дням') + '</span><span class="pfc">' + days.length + '</span></summary><div class="pfb">' + days.map(function (y) {
+      if (days.length) h += '<details class="pfold"><summary><span>По дням</span></summary><div class="pfb">' + days.map(function (y) {
         var lines = String(y.note || '').split('\n').filter(function (l) { return l && !/^Итого:/.test(l); });
         return '<div class="pday"><div class="pdt"><b>' + y.day + ' ' + dow(d.year, d.month, y.day) + (y.hours ? ' · ' + num(y.hours) + ' ч' + (y.shift ? ' ' + esc(y.shift.toLowerCase()) : '') : '') + '</b>' + (d.hidePay ? '' : '<b>' + rub(y.pay) + '</b>') + '</div>' +
           (d.hidePay || !lines.length ? '' : '<div class="pdl">' + lines.map(function (l) { var k = l.lastIndexOf(' = '), c = l.indexOf(': '); if (k > 0 && l.length - k < 24) return '<div><span>' + esc(l.slice(0, k)) + '</span><b>' + esc(l.slice(k + 3)) + '</b></div>'; if (c > 0 && l.length - c < 24) return '<div><span>' + esc(l.slice(0, c)) + '</span><b>' + esc(l.slice(c + 2)) + '</b></div>'; return '<div><span>' + esc(l) + '</span></div>'; }).join('') + '</div>') + '</div>';
@@ -2701,7 +2709,27 @@ function openDay(day) {
     actions: own ? [{ label: 'Сохранить план', run: function (v) { var x = String(v.v || '').replace(/[\s₽]/g, '').replace(',', '.'); if (x !== '' && !isFinite(Number(x))) throw new Error('План: числом, например 250 000.'); return api('plan_set', { day: day, value: x }).then(function (r) { st.data = r; cache = {}; }); } }, { label: 'Закрыть', sec: true }] : [{ label: 'Закрыть', sec: true }] });
 }
 
-function pmNum(x) { return Number(String(x == null ? '' : x).replace(/\s/g, '').replace(',', '.')) || 0; }
+function pmNum(x) { return Number(String(x == null ? '' : x).replace(/[\s\u00a0]/g, '').replace(',', '.')) || 0; }
+function pmFmtStr(raw) {
+  var s = String(raw == null ? '' : raw).replace(/\u00a0/g, ' ').replace(/[^\d.,]/g, '');
+  if (!s) return '';
+  var parts = s.split(/[.,]/), intP = parts[0].replace(/^0+(?=\d)/, ''), fracP = parts.length > 1 ? parts.slice(1).join('').slice(0, 2) : null;
+  if (!intP && fracP !== null) intP = '0';
+  var fmtI = intP.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  return fracP !== null ? fmtI + ',' + fracP : fmtI;
+}
+function pmRawVal(raw) { var n = pmNum(raw); return n ? String(n) : ''; }
+function pmFmtLive(el) {
+  if (!el) return;
+  var oldV = el.value, caret = el.selectionStart == null ? oldV.length : el.selectionStart;
+  var before = oldV.slice(0, caret).replace(/[^\d.,]/g, '').length;
+  var next = pmFmtStr(oldV);
+  if (next === oldV) return;
+  el.value = next;
+  var pos = 0, seen = 0;
+  while (pos < next.length && seen < before) { if (/[\d.,]/.test(next[pos])) seen++; pos++; }
+  try { el.setSelectionRange(pos, pos); } catch (x) {}
+}
 function pmTotal() { return (st.pmv || []).reduce(function (a, x) { return a + pmNum(x); }, 0); }
 // Какой день уже прошёл (его план при «Раскидать» можно не трогать)
 function pmPast(d, i) { var t = st.me.today || ''; var ty = +t.slice(0, 4), tm = +t.slice(5, 7), td = +t.slice(8, 10); if (!ty) return false; if (d.year * 12 + d.month < ty * 12 + tm) return true; if (d.year * 12 + d.month > ty * 12 + tm) return false; return i + 1 < td; }
@@ -2711,6 +2739,198 @@ function pmFoot() {
   return '<span>Распределено <b>' + rub(sum) + '</b></span>' + (goal ? '<span>Осталось <b style="color:' + (Math.abs(left) < 1 ? 'var(--ok)' : 'var(--red)') + '">' + (Math.abs(left) < 1 ? '0 ✓' : rub(left)) + '</b></span>' : '');
 }
 function pmRefresh() { var f = document.getElementById('pmfoot'); if (f) f.innerHTML = pmFoot(); }
+function pmOpen() { return !!(st.m && st.pm && st.pmv && document.querySelector('.pmwk')); }
+function pmPos(dd) { return [Math.floor((dd - 1) / 7), (dd - 1) % 7]; }
+function pmRect(a, b) {
+  var pa = pmPos(a), pb = pmPos(b), o = {}, maxD = (st.pmv || []).length;
+  var c1 = Math.min(pa[0], pb[0]), c2 = Math.max(pa[0], pb[0]), r1 = Math.min(pa[1], pb[1]), r2 = Math.max(pa[1], pb[1]);
+  for (var c = c1; c <= c2; c++) for (var r = r1; r <= r2; r++) { var dd = c * 7 + r + 1; if (dd >= 1 && dd <= maxD) o[dd] = 1; }
+  return o;
+}
+function pmSelDays() { return st.pmsel && st.pmsel.days ? Object.keys(st.pmsel.days).map(Number).sort(function (a, b) { return a - b; }) : []; }
+function pmSelClear() { st.pmsel = null; pmSelPaint(); }
+function pmSelPaint() {
+  var map = (st.pmsel && st.pmsel.days) || {}, ds = pmSelDays();
+  [].forEach.call(document.querySelectorAll('.pmr[data-pmd]'), function (el) { el.classList.toggle('pmsel', !!map[+el.getAttribute('data-pmd')]); });
+  var host = document.getElementById('pmselhost'); if (!host) return;
+  if (ds.length < 2) { host.innerHTML = ''; return; }
+  if (!document.getElementById('pmselbar')) {
+    host.innerHTML = '<div id="pmselbar" class="pmselbar"><b id="pmselcnt"></b>' +
+      '<input id="pmselval" type="text" inputmode="numeric" placeholder="Сумма, ₽">' +
+      '<button type="button" class="btn inline sm" data-a="pmsel_apply">Поставить</button>' +
+      '<button type="button" class="btn inline sm alt" data-a="pmsel_copy">Скопировать</button>' +
+      '<button type="button" class="btn inline sm alt" data-a="pmsel_paste">Вставить</button>' +
+      '<button type="button" class="btn inline sm alt" data-a="pmsel_clear">Очистить</button>' +
+      '<button type="button" class="tselx" data-a="pmsel_off" aria-label="Снять выделение">' + ico('x') + '</button></div>';
+  }
+  var cnt = document.getElementById('pmselcnt'); if (cnt) cnt.textContent = 'Выбрано: ' + ds.length;
+}
+function pmSetDay(dd, rawVal) {
+  if (!st.pmv || dd < 1 || dd > st.pmv.length) return;
+  var raw = pmRawVal(rawVal);
+  st.pmv[dd - 1] = raw;
+  var inp = document.getElementById('pm' + dd); if (inp) inp.value = raw ? pmFmtStr(raw) : '';
+}
+function pmSelApply(rawVal) {
+  var ds = pmSelDays(); if (!ds.length) return;
+  ds.forEach(function (dd) { pmSetDay(dd, rawVal); });
+  pmRefresh();
+  notify(rawVal ? 'Поставлено дней: ' + ds.length : 'Очищено дней: ' + ds.length, '', 'ok');
+}
+function pmSelApplyVal() {
+  var el = document.getElementById('pmselval'); if (!el) return;
+  var raw = pmRawVal(el.value);
+  pmSelApply(raw);
+}
+function pmParseClip(txt) {
+  var s = String(txt == null ? '' : txt).replace(/\r\n?/g, '\n').replace(/\n$/, '');
+  if (!s) return [];
+  return s.split('\n').map(function (ln) {
+    return ln.split('\t').map(function (cell) {
+      var c = cell.replace(/\u00a0/g, ' ').replace(/₽/g, '').trim();
+      if (!c || c === '—' || c === '-' || c === '–') return '';
+      return pmRawVal(c);
+    });
+  });
+}
+function pmCopySel(e) {
+  var ds = pmSelDays(); if (!ds.length) return;
+  var c1 = 99, c2 = -1, r1 = 99, r2 = -1, selMap = st.pmsel.days;
+  ds.forEach(function (dd) { var p = pmPos(dd); if (p[0] < c1) c1 = p[0]; if (p[0] > c2) c2 = p[0]; if (p[1] < r1) r1 = p[1]; if (p[1] > r2) r2 = p[1]; });
+  var lines = [], cells = [];
+  for (var r = r1; r <= r2; r++) {
+    var row = [];
+    for (var c = c1; c <= c2; c++) {
+      var dd = c * 7 + r + 1, v = selMap[dd] && st.pmv[dd - 1] ? pmRawVal(st.pmv[dd - 1]) : '';
+      row.push(v);
+      if (selMap[dd]) cells.push({ dc: c - c1, dr: r - r1, val: v });
+    }
+    lines.push(row.join('\t'));
+  }
+  var tsv = lines.join('\n');
+  st.pmClip = { tsv: tsv, rows: r2 - r1 + 1, cols: c2 - c1 + 1, cells: cells };
+  if (e && e.clipboardData) { e.clipboardData.setData('text/plain', tsv); e.preventDefault(); }
+  else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tsv).catch(function () {});
+  notify('Скопировано дней: ' + ds.length, '', 'ok');
+}
+function pmPasteGrid(startDay, grid, rawTxt) {
+  if (!grid || !grid.length || !st.pmv) return;
+  var maxD = st.pmv.length, R = grid.length, C = Math.max.apply(null, grid.map(function (r) { return r.length; }));
+  var sel = pmSelDays();
+  if (R === 1 && C === 1 && sel.length >= 2) { pmSelApply(grid[0][0]); return; }
+  var pasted = {}, cnt = 0, sp = pmPos(startDay), sc = sp[0], sr = sp[1];
+  if (st.pmClip && st.pmClip.tsv === rawTxt && st.pmClip.cells) {
+    st.pmClip.cells.forEach(function (it) {
+      var dd = (sc + it.dc) * 7 + (sr + it.dr) + 1;
+      if (dd >= 1 && dd <= maxD) { pmSetDay(dd, it.val); pasted[dd] = 1; cnt++; }
+    });
+  } else if (R === 1 || C === 1) {
+    var vals = R === 1 ? grid[0] : grid.map(function (r) { return r[0] || ''; });
+    for (var i = 0; i < vals.length; i++) {
+      var dd1 = startDay + i; if (dd1 > maxD) break;
+      pmSetDay(dd1, vals[i]); pasted[dd1] = 1; cnt++;
+    }
+  } else if (R <= 7 && sc + C - 1 <= 4) {
+    for (var r = 0; r < R; r++) for (var c = 0; c < (grid[r] || []).length; c++) {
+      var dd2 = (sc + c) * 7 + (sr + r) + 1;
+      if (dd2 >= 1 && dd2 <= maxD) { pmSetDay(dd2, grid[r][c]); pasted[dd2] = 1; cnt++; }
+    }
+  } else {
+    var flat = []; grid.forEach(function (row) { row.forEach(function (v) { flat.push(v); }); });
+    for (var j = 0; j < flat.length; j++) {
+      var dd3 = startDay + j; if (dd3 > maxD) break;
+      pmSetDay(dd3, flat[j]); pasted[dd3] = 1; cnt++;
+    }
+  }
+  pmRefresh();
+  if (cnt >= 2) { st.pmsel = { days: pasted, a: startDay }; pmSelPaint(); }
+  if (cnt) notify('Вставлено дней: ' + cnt, '', 'ok');
+}
+function pmPasteFromClip() {
+  var ds = pmSelDays(), startDay = ds.length ? ds[0] : 1;
+  var run = function (txt) {
+    var grid = pmParseClip(txt);
+    if (!grid.length) { notify('Буфер пуст', 'Сначала скопируйте значения из плана или Google Таблиц.'); return; }
+    pmPasteGrid(startDay, grid, String(txt || '').replace(/\r\n?/g, '\n').replace(/\n$/, ''));
+  };
+  if (navigator.clipboard && navigator.clipboard.readText) {
+    navigator.clipboard.readText().then(function (t) { if (t) run(t); else if (st.pmClip) run(st.pmClip.tsv); else run(''); }, function () { run(st.pmClip ? st.pmClip.tsv : ''); });
+  } else run(st.pmClip ? st.pmClip.tsv : '');
+}
+(function () {
+  var pmDrag = null, pmSkipClick = false;
+  var rowOf = function (target) { return target && target.closest ? target.closest('.pmr[data-pmd]') : null; };
+  document.addEventListener('pointerdown', function (e) {
+    if (!pmOpen() || e.pointerType !== 'mouse' || e.button !== 0) return;
+    if (e.target.closest && e.target.closest('.pmx, #pmselbar')) return;
+    var row = rowOf(e.target); if (!row) return;
+    var dd = +row.getAttribute('data-pmd');
+    if (e.shiftKey) {
+      var anc = (st.pmsel && st.pmsel.a) ? st.pmsel.a : dd;
+      st.pmsel = { days: pmRect(anc, dd), a: anc };
+      if (pmSelDays().length >= 2 && document.activeElement && /^pm\d+$/.test(document.activeElement.id || '')) document.activeElement.blur();
+      pmSkipClick = true; e.preventDefault(); pmSelPaint(); return;
+    }
+    if (e.metaKey || e.ctrlKey) {
+      var cur = (st.pmsel && st.pmsel.days) ? Object.assign({}, st.pmsel.days) : {};
+      if (cur[dd]) delete cur[dd]; else cur[dd] = 1;
+      st.pmsel = { days: cur, a: dd };
+      pmSkipClick = true; e.preventDefault(); pmSelPaint(); return;
+    }
+    pmDrag = { a: dd, moved: false };
+    var o = {}; o[dd] = 1; st.pmsel = { days: o, a: dd }; pmSelPaint();
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (!pmDrag) return;
+    var el = document.elementFromPoint(e.clientX, e.clientY), row = rowOf(el) || rowOf(e.target);
+    if (!row) return;
+    var dd = +row.getAttribute('data-pmd');
+    if (!pmDrag.moved && dd === pmDrag.a) return;
+    if (!pmDrag.moved) {
+      pmDrag.moved = true;
+      var wk = document.querySelector('.pmwk'); if (wk) wk.classList.add('pm-dragging');
+      if (document.activeElement && /^pm\d+$/.test(document.activeElement.id || '')) document.activeElement.blur();
+      try { window.getSelection().removeAllRanges(); } catch (x) {}
+    }
+    st.pmsel = { days: pmRect(pmDrag.a, dd), a: pmDrag.a };
+    pmSelPaint();
+  });
+  document.addEventListener('pointerup', function () {
+    if (!pmDrag) return;
+    var wk = document.querySelector('.pmwk'); if (wk) wk.classList.remove('pm-dragging');
+    if (pmDrag.moved) pmSkipClick = true;
+    pmDrag = null;
+  });
+  document.addEventListener('click', function (e) {
+    if (!pmSkipClick) return;
+    pmSkipClick = false;
+    if (pmOpen() && rowOf(e.target)) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  document.addEventListener('copy', function (e) {
+    if (!pmOpen()) return;
+    var ae = document.activeElement, aid = ae ? (ae.id || '') : '';
+    if (aid === 'pmgoal' || aid === 'pmselval') return;
+    if (pmSelDays().length < 2) return;
+    var sel = window.getSelection && String(window.getSelection() || '');
+    if (sel && /^pm\d+$/.test(aid) && sel.length) return;
+    pmCopySel(e);
+  });
+  document.addEventListener('paste', function (e) {
+    if (!pmOpen()) return;
+    var ae = document.activeElement, aid = ae ? (ae.id || '') : '';
+    if (aid === 'pmgoal' || aid === 'pmselval') return;
+    var ds = pmSelDays(), m = /^pm(\d+)$/.exec(aid);
+    if (!m && !ds.length) return;
+    var startDay = m ? +m[1] : ds[0];
+    var cd = e.clipboardData; if (!cd) return;
+    var txt = cd.getData('text/plain') || '';
+    if (!txt) return;
+    if (/[\t\r\n]/.test(txt) || ds.length >= 2) {
+      e.preventDefault();
+      pmPasteGrid(startDay, pmParseClip(txt), txt.replace(/\r\n?/g, '\n').replace(/\n$/, ''));
+    }
+  });
+})();
 function pmSplit() {
   pmRead(); var d = st.data, P = st.pm, goal = pmNum(P.goal), k = pmNum(P.k) || 2;
   if (!goal) { info('Нужен общий план', 'Впишите общий план на месяц, потом нажмите «Раскидать по дням».'); return; }
@@ -2725,6 +2945,7 @@ function pmSplit() {
 }
 function openPlanMonth() {
   var d = st.data, c = d.pcal || {};
+  st.pmsel = null; st.pmClip = null;
   st.pmv = d.plan.slice(0, d.days).map(function (x) { return x ? String(x) : ''; });
   var auto = c.auto || [], ov = {};
   if (!c.auto) for (var i = 0; i < d.days; i++) { var w = new Date(d.year, d.month - 1, i + 1).getDay(); auto.push(w === 5 || w === 6); }
@@ -2734,14 +2955,15 @@ function openPlanMonth() {
     html: function () {
       var P = st.pm, hasPast = false;
       for (var q = 0; q < d.days; q++) if (pmPast(d, q)) { hasPast = true; break; }
-      var g = '<div class="pmtop"><label class="pmg"><span class="f">План на месяц, ₽</span><input id="pmgoal" type="text" inputmode="numeric" value="' + esc(pmNum(P.goal) ? num(pmNum(P.goal)) : '') + '" placeholder="10 500 000"></label>' +
-        '<button type="button" class="btn" data-a="pmsplit">Раскидать по дням</button><button type="button" class="btn alt" data-a="pmfill">Заполнить пустые</button><button type="button" class="btn alt" data-a="pmclear" style="color:var(--red)">Стереть всё</button></div>' +
+      var g = '<div class="pmtop"><label class="pmg"><span class="f">План на месяц, ₽</span><input id="pmgoal" type="text" inputmode="numeric" value="' + esc(pmFmtStr(P.goal)) + '" placeholder="10 500 000"></label>' +
+        '<button type="button" class="btn" data-a="pmsplit">Раскидать по дням</button><button type="button" class="btn alt" data-a="pmclear" style="color:var(--red)">Стереть всё</button></div>' +
         (hasPast ? '<label class="lgr" style="margin:2px 0 8px;font-size:14px"><input type="checkbox" id="pmkeep"' + (P.keepPast ? ' checked' : '') + '> Не трогать прошедшие дни</label>' : '');
+      g += '<div id="pmselhost"></div>';
       g += '<div class="pmwk">' + weeksOf(d.days).map(function (days) {
         return '<div class="pmwb"><div class="pmwh">' + days[0] + (days.length > 1 ? '–' + days[days.length - 1] : '') + ' ' + MGEN[d.month - 1] + '</div>' + days.map(function (dd) {
           var red = pmRedOf(dd - 1), hl = P.holi[dd - 1] || '', v0 = st.pmv[dd - 1];
-          return '<div class="pmr' + (red ? ' red' : '') + '"' + (hl ? ' title="' + esc(hl) + '"' : '') + '><span class="pmdl"><b>' + dd + '</b> ' + DOW[new Date(d.year, d.month - 1, dd).getDay()] + (hl ? '<i>•</i>' : '') + '</span>' +
-            '<input id="pm' + dd + '" type="text" inputmode="numeric" value="' + esc(v0 ? num(pmNum(v0)) : '') + '" placeholder="—">' +
+          return '<div class="pmr' + (red ? ' red' : '') + '" data-pmd="' + dd + '"' + (hl ? ' title="' + esc(hl) + '"' : '') + '><span class="pmdl"><b>' + dd + '</b> ' + DOW[new Date(d.year, d.month - 1, dd).getDay()] + (hl ? '<i>•</i>' : '') + '</span>' +
+            '<input id="pm' + dd + '" type="text" inputmode="numeric" value="' + esc(pmFmtStr(v0)) + '" placeholder="—">' +
             '<button type="button" data-a="pmr' + dd + '" class="pmx' + (red ? ' on' : '') + '" title="Выходной: при «Раскидать» план больше в ' + esc(P.k || '2') + ' раза">вых</button></div>';
         }).join('') + '</div>';
       }).join('') + '</div>';
@@ -2751,7 +2973,7 @@ function openPlanMonth() {
     },
     actions: [{ label: 'Сохранить план', run: function () { pmRead(); return api('plan_month', { values: st.pmv.map(function (x) { return String(pmNum(x) || ''); }), ov: st.pm.ov, cfg: { k: st.pm.k } }).then(function (r) { st.data = r; cache = {}; }); } }] });
 }
-function pmRead() { for (var i = 1; i <= st.pmv.length; i++) { var e = document.getElementById('pm' + i); if (e) st.pmv[i - 1] = e.value.trim(); } if (st.pm) { var g = document.getElementById('pmgoal'), kp = document.getElementById('pmkeep'); if (g) st.pm.goal = g.value.trim(); if (kp) st.pm.keepPast = kp.checked; } }
+function pmRead() { for (var i = 1; i <= st.pmv.length; i++) { var e = document.getElementById('pm' + i); if (e) st.pmv[i - 1] = pmRawVal(e.value); } if (st.pm) { var g = document.getElementById('pmgoal'), kp = document.getElementById('pmkeep'); if (g) st.pm.goal = pmRawVal(g.value); if (kp) st.pm.keepPast = kp.checked; } }
 function openWeekdays() {
   var d = st.data, cur = {};
   for (var i = 0; i < d.days; i++) { var k = (new Date(d.year, d.month - 1, i + 1).getDay() + 6) % 7; if (cur[k] === undefined) cur[k] = d.plan[i]; }
@@ -4140,8 +4362,9 @@ document.addEventListener('input', function (e) {
     if (el.hasAttribute && el.hasAttribute('data-ov')) { st.m.hooks.v(el.getAttribute('data-ov'), el.value); return; }
     if (el.hasAttribute && el.hasAttribute('data-on')) { st.m.hooks.n(el.getAttribute('data-on'), el.value); return; }
   }
-  if (el && /^pm\d+$/.test(el.id || '')) { if (st.pmv) st.pmv[+el.id.slice(2) - 1] = el.value.trim(); pmRefresh(); return; }
-  if (el && (el.id === 'pmgoal' || el.id === 'pmk') && st.pm) { st.pm[el.id === 'pmgoal' ? 'goal' : 'k'] = el.value.trim(); pmRefresh(); return; }
+  if (el && /^pm\d+$/.test(el.id || '')) { pmFmtLive(el); if (st.pmv) st.pmv[+el.id.slice(2) - 1] = pmRawVal(el.value); pmRefresh(); return; }
+  if (el && el.id === 'pmselval') { pmFmtLive(el); return; }
+  if (el && (el.id === 'pmgoal' || el.id === 'pmk') && st.pm) { if (el.id === 'pmgoal') pmFmtLive(el); st.pm[el.id === 'pmgoal' ? 'goal' : 'k'] = el.id === 'pmgoal' ? pmRawVal(el.value) : el.value.trim(); pmRefresh(); return; }
 });
 document.addEventListener('change', function (e) { if (e.target && e.target.id === 'drnotify') st.drNotify = e.target.checked; });
 document.addEventListener('toggle', function (e) { var t = e.target; if (t && t.getAttribute && t.hasAttribute('data-wo')) { st.wOpen = st.wOpen || {}; st.wOpen[t.getAttribute('data-wo')] = t.open; } }, true);
@@ -4212,6 +4435,7 @@ document.addEventListener('keydown', function (e) {
     if (st.m && ddClose()) { e.stopImmediatePropagation(); return; }
     if (st.cal) { st.cal = null; render(); e.stopImmediatePropagation(); return; }
     if (st.ctx) { ctxClose(); e.stopImmediatePropagation(); return; }
+    if (pmOpen() && pmSelDays().length >= 2) { pmSelClear(); e.stopImmediatePropagation(); return; }
     if (st.m && !st.m.busy) { if (st.m.prev) modalBack(); else closeModal(); e.stopImmediatePropagation(); return; }
     if (st.tsel) { tselClear(); e.stopImmediatePropagation(); return; }
   }
@@ -4246,6 +4470,10 @@ document.addEventListener('keydown', function (e) {
       return;
     }
   }
+  if (!mod && !e.altKey && (e.key === 'Delete' || e.key === 'Backspace') && !inInp && pmOpen() && !st.ctx && !st.cal && pmSelDays().length >= 2) {
+    e.preventDefault(); pmSelApply(''); return;
+  }
+  if (e.key === 'Enter' && ae && ae.id === 'pmselval' && pmOpen()) { e.preventDefault(); e.stopImmediatePropagation(); pmSelApplyVal(); return; }
   if (e.altKey && !mod && !inInp && !st.m && !st.ctx && !st.cal && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
     var mv = ['my', 'myt', 'myp', 'rev', 'wait', 'fot', 'tabel', 'sched', 'dash'].indexOf(view()) >= 0;
     if (mv) {
@@ -4396,12 +4624,16 @@ document.addEventListener('click', function (e) {
   else if (a === 'audset') openAudits();
   else if (a === 'fotpdf') openFotPdf();
   else if (a === 'pmsplit') pmSplit();
-  else if (a === 'pmclear' && st.pmv) { pmRead(); st.pmv = st.pmv.map(function () { return ''; }); st.pm.goal = ''; render(); }
+  else if (a === 'pmclear' && st.pmv) { pmRead(); st.pmv = st.pmv.map(function () { return ''; }); st.pm.goal = ''; st.pmsel = null; render(); }
+  else if (a === 'pmsel_apply') pmSelApplyVal();
+  else if (a === 'pmsel_copy') pmCopySel();
+  else if (a === 'pmsel_paste') pmPasteFromClip();
+  else if (a === 'pmsel_clear') pmSelApply('');
+  else if (a === 'pmsel_off') pmSelClear();
   else if (/^ptab_/.test(a)) { st.tab = 'set'; st.sub = a.slice(5); load(); }
   else if (a === 'paytab_fot') { st.tab = 'pay'; st.sub = 'fot'; load(); }
   else if (a === 'paytab_wait') { st.tab = 'pay'; st.sub = ''; load(); }
   else if (/^pmr\d+$/.test(a) && st.pm) { pmRead(); var pd = +a.slice(3), want = pmRedOf(pd - 1) ? 0 : 1; if ((want === 1) === !!st.pm.auto[pd - 1]) delete st.pm.ov[pd]; else st.pm.ov[pd] = want; render(); }
-  else if (a === 'pmfill') { pmRead(); var pv = prompt('Какое число поставить во все пустые дни?'); if (pv) { st.pmv = st.pmv.map(function (x) { return x === '' ? pv.trim() : x; }); render(); } }
   else if (a === 'diag') runDiag();
   else if (a === 'weekdays') openWeekdays();
   else if (a === 'empadd') openEmpAdd();
