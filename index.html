@@ -743,7 +743,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-24a';
+var APP_VER = '2026-12-24b';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -3182,7 +3182,9 @@ function viewPayAll(d) {
     var tot = 0; list.forEach(function (r) { tot += r.total; });
     list.sort(function (a, b) { return cmp(a.role, b.role) || b.total - a.total; });
     parts[k] = { head: esc(k) + ' · ' + rub(tot) + (p.total ? ' · ' + pc(tot / p.total) : ''), html: list.map(function (r) {
-      var sub = esc(rn(r.role)) + (r.hours ? ' · ' + num(r.hours) + ' ч' : r.total ? '' : ' · пока не начислено') + (r.hours > 0 && !(r.total > 0) && !(st.data && st.data.payStale) ? ' · <span style="color:var(--bad)">0 ₽: у должности нет условий в «Офферах»</span>' : '');
+      var sub = r.sal
+        ? esc(rn(r.role)) + (r.total ? '' : ' · пока не начислено')
+        : esc(rn(r.role)) + (r.hours ? ' · ' + num(r.hours) + ' ч' : r.total ? '' : ' · пока не начислено') + (r.hours > 0 && !(r.total > 0) && !(st.data && st.data.payStale) ? ' · <span style="color:var(--bad)">0 ₽: у должности нет условий в «Офферах»</span>' : '');
       return '<button class="row" data-pe="' + esc(r.name) + '"><span><b>' + esc(r.name) + '</b><br><span class="mut">' + sub + '</span></span><span class="r"><b>' + rub(r.total) + ' ›</b></span></button>';
     }).join('') };
   });
@@ -3234,7 +3236,7 @@ function viewPayDays(d) {
       var dl = list.filter(function (r) { return dept(r.role) === k; }); if (!dl.length) return;
       var ds = 0; dl.forEach(function (r) { ds += r.pd[i] || 0; });
       parts[k] = { head: esc(k) + ' · ' + rub(ds) + (rv ? ' · ' + pc(ds / rv) : ''), html: dl.sort(function (a, b) { return (b.pd[i] || 0) - (a.pd[i] || 0); }).map(function (r) {
-        return '<button class="row" data-pe="' + esc(r.name) + '" data-pday="' + (i + 1) + '"><span><b>' + esc(r.name) + '</b><br><span class="mut" style="text-transform:none">' + esc(rn(r.role)) + ' · ' + num(r.hd[i] || 0) + ' ч</span></span><span class="r"><b>' + rub(r.pd[i] || 0) + ' ›</b></span></button>';
+        return '<button class="row" data-pe="' + esc(r.name) + '" data-pday="' + (i + 1) + '"><span><b>' + esc(r.name) + '</b><br><span class="mut" style="text-transform:none">' + esc(rn(r.role)) + (!r.sal && r.hd[i] ? ' · ' + num(r.hd[i]) + ' ч' : '') + '</span></span><span class="r"><b>' + rub(r.pd[i] || 0) + ' ›</b></span></button>';
       }).join('') };
     });
     h += '<div class="sec" style="font-size:15px;color:var(--fg);margin-top:22px">' + (i + 1) + ' ' + dow(d.year, d.month, i + 1) + ' · ФОТ ' + rub(sum) + (rv ? ' · выручка ' + rub(rv) + ' · <b style="color:' + (sum / rv > 0.3 ? 'var(--bad)' : 'var(--ok)') + '">' + pc(sum / rv) + '</b>' : '') + '</div>' + deptCols(parts);
@@ -3268,7 +3270,7 @@ function openWaiter(i) {
 var ROLECOL = ['var(--ind)', 'color-mix(in srgb,var(--ind) 70%,var(--card))', 'color-mix(in srgb,var(--ind) 45%,var(--card))', 'color-mix(in srgb,var(--ind) 30%,var(--card))'];
 function openFotRole(role) {
   var d = st.data, isD = DEPTS.indexOf(role) >= 0, list = d.rows.filter(function (r) { return isD ? dept(r.role) === role : r.role === role; }).sort(function (a, b) { return b.total - a.total; }), tot = 0;
-  var rows = list.map(function (r) { tot += r.total; return kvRow(esc(r.name) + '<br><span class="mut" style="font-size:12px">' + esc(rn(r.role)) + ' · ' + num(r.hours) + ' ч</span>', rub(r.total)); });
+  var rows = list.map(function (r) { tot += r.total; return kvRow(esc(r.name) + '<br><span class="mut" style="font-size:12px">' + esc(rn(r.role)) + (!r.sal && r.hours ? ' · ' + num(r.hours) + ' ч' : '') + '</span>', rub(r.total)); });
   rows.push(kvRow('<b>Итого</b>', rub(tot)));
   openModal({ title: (isD ? role : rn(role)) + ' · ' + MONTHS[st.month - 1].toLowerCase(), html: '<div style="margin-bottom:6px">' + rows.join('') + '</div>', actions: [{ label: 'Закрыть', sec: true }] });
 }
@@ -3287,7 +3289,7 @@ function viewFot(d) {
   // по сотрудникам — тоже по блокам: Бар / Зал / Кухня
   var parts = {};
   d.rows.forEach(function (r, i) { var k = dept(r.role), pp = parts[k] = parts[k] || { html: '', total: 0, n: 0 }; pp.total += r.total; pp.n++;
-    pp.html += '<button class="row" data-emp="' + i + '"><span><b>' + esc(r.name) + '</b><br><span class="mut">' + esc(rn(r.role)) + ' · ' + num(r.hours) + ' ч' + (r.hours ? ' · ' + rub(r.total / r.hours) + '/ч' : '') + '</span></span><span class="r">' + rub(r.total) + '</span></button>';
+    pp.html += '<button class="row" data-emp="' + i + '"><span><b>' + esc(r.name) + '</b><br><span class="mut">' + esc(rn(r.role)) + (!r.sal && r.hours ? ' · ' + num(r.hours) + ' ч · ' + rub(r.total / r.hours) + '/ч' : '') + '</span></span><span class="r">' + rub(r.total) + '</span></button>';
   });
   DEPTS.forEach(function (k) { if (parts[k]) parts[k].head = esc(k) + ' · ' + parts[k].n + ' · ' + rub(parts[k].total); });
   h += '<div class="sec">По сотрудникам</div>' + (d.rows.length ? deptCols(parts) : '<div class="empty">Нет данных</div>');
